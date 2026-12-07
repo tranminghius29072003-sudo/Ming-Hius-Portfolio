@@ -19,9 +19,38 @@
 
   /* ---------- i18n (Vietnamese dictionary; English is read from the DOM) ---------- */
   const VI = {
-    nav_about: 'Giới thiệu', nav_exp: 'Kinh nghiệm', nav_edu: 'Học vấn', nav_contact: 'Liên hệ',
+    nav_about: 'Giới thiệu', nav_work: 'Quy trình', nav_proj: 'Dự án', nav_exp: 'Kinh nghiệm', nav_edu: 'Học vấn', nav_contact: 'Liên hệ',
     btn_cv: 'Tải CV', btn_copy: 'Sao chép Email', btn_zalo: 'Liên hệ Zalo', copied: 'Đã chép ✓',
     scroll: 'Cuộn xuống',
+    status_avail: 'Sẵn sàng cho vị trí ban ngày & làm từ xa',
+    wf_kicker: '02.5 — Quy trình tương tác', wf_title: 'Cách tôi giữ mọi đầu việc chạy mượt.',
+    wf_sub: 'Bấm chuyển qua 4 quy trình làm việc thực tế hằng ngày — và tải đúng bản CV ATS 1 trang phù hợp với vị trí bạn đang tuyển.',
+    wf_t1: '01 · Theo dõi học viên', wf_t2: '02 · Tuyển dụng từ xa', wf_t3: '03 · Mẫu & Hành chính', wf_t4: '04 · Hệ thống đơn Slide',
+    imp_kicker: 'Kết quả đã kiểm chứng', imp_title: 'Vận hành đều đặn, có số liệu rõ ràng.',
+    imp_att: 'Chuyên cần', imp_sat: 'Hài lòng', imp_mat: 'Học liệu dùng chung', imp_award: 'Ghi nhận tại Educa', imp_ppt: 'Slide đã thiết kế',
+    hub_kicker: 'Bộ 4 CV ATS chuẩn 1 trang', hub_title: 'Chọn đúng bản CV phù hợp với vị trí của bạn',
+    hub_meta: '1 trang A4 · PDF chọn chữ 100% · Cập nhật 12/2026',
+    cv1_t: 'Giáo dục & Giảng dạy', cv1_s: 'Gia sư Tiếng Anh, Điều phối, Hỗ trợ học viên',
+    cv2_t: 'Tuyển dụng & HCNS', cv2_s: 'Headhunting, Sàng lọc CV, Hỗ trợ văn phòng',
+    cv2b_t: 'Vận hành & Trợ lý', cv2b_s: 'Remote Ops, Sắp lịch, Điều phối đa bên',
+    cvvn_t: 'Hành chính & Tổng vụ', cvvn_s: 'Bản Tiếng Việt cho doanh nghiệp Việt Nam',
+    pr_kicker: '03 — Dự án & Sản phẩm', pr_title: 'Ứng dụng thực tế, thiết kế slide & hệ thống học tập.',
+    pr_sub: 'Các web app đang chạy thật, bản đọc mẫu tương tác học liệu lớp 9, bộ thiết kế PowerPoint và cộng đồng tôi xây dựng.',
+    p1_t: 'Hệ thống Lớp Kèm Online 1-1 & Ôn thi Lớp 10', p1_d: 'Web app giảng dạy đồng bộ 100% Google Sheets & Calendar — tích hợp đồng hồ Pomodoro, lịch Google Meet, luyện Tiếng Anh theo Unit và đẩy điểm tự động.',
+    p2_t: 'Vũ Trụ Trả Lời — Web App Tương Tác & Tĩnh Tâm', p2_d: 'Ứng dụng web tương tác triển khai trên Cloudflare Workers & GitHub với bàn xòe quạt 22 lá 3D, âm cảnh thư giãn và nhật ký soi chiếu cá nhân.',
+    p_live: 'Mở ứng dụng ↗', p_zoom: 'Xem giao diện',
+    g9_t: 'Ôn thi Lớp 9 — Học liệu Cấu trúc 5 Bước (Mẫu tương tác)', g9_d: 'Hai bộ đề cương tự biên soạn cho học sinh lớp 9 (Tiếng Anh 9 · 55 trang & Toán 9 Kết nối tri thức · 75 trang). Xem trực tiếp và làm thử câu hỏi tương tác ngay trên web (không cho tải file gốc).',
+    g9_btn1: 'Đọc mẫu Tiếng Anh 9 ✦', g9_btn2: 'Đọc mẫu Toán 9 ✦',
+    sl_kicker: 'PowerPoint & Thiết kế Bài giảng', sl_title: '46+ Bộ Slide · 49+ Video Trình chiếu · 139+ Đơn hàng',
+    sl_sub: 'Thiết kế slide chuyên nghiệp cho giáo viên & học sinh, quản lý tự động từ Google Forms sang Google Sheets. Bấm vào từng slide để phóng to.',
+    sys1_d: 'Hệ thống tự động hóa nội dung và chương trình giảng dạy Tiếng Anh lớp 6–9 trên Google Apps Script, Gemini Notebook & NotebookLM.',
+    sys2_d: 'Nền tảng học Tiếng Anh tích hợp AI đang phát triển trên hệ sinh thái Google Workspace (Apps Script, Sheets, Forms, Docs, Slides), NotebookLM & Antigravity.',
+    sys3_t: 'Công cụ Đánh giá & Game Học tập Tương tác', sys3_d: 'Ứng dụng HTML ôn tập, trò chơi PowerPoint và bài tập đánh giá ngữ pháp THCS phục vụ giảng dạy và nghiên cứu Thạc sĩ TESOL.',
+    cm_who: 'Ngoài giờ làm việc', cm_quote: 'Chia sẻ công cụ thực tế & thói quen học tập bình tĩnh.', cm_sub: 'Sáng tạo nội dung · Dẫn dắt cộng đồng · Học tập suốt đời',
+    cm_th: 'Chia sẻ sách, kinh nghiệm dạy Tiếng Anh & các bộ slide tự biên soạn.',
+    cm_tt: 'Chuỗi 100 ngày ngữ pháp & phát triển bản thân.',
+    cm_zl_t: 'Góc nhỏ GV Tiếng Anh THCS ↗', cm_zl: 'Cộng đồng giáo viên Tiếng Anh THCS chia sẻ học liệu và kinh nghiệm giảng dạy.',
+    qc1: 'Múi giờ: GMT+7 (Việt Nam)', qc2: 'Lịch làm: Ban ngày & Remote linh hoạt', qc3: 'Ngôn ngữ: Việt · Anh · Trung (Cơ bản)',
     hero_eyebrow: 'Hành chính · Hỗ trợ giáo dục · Vận hành tiếng Anh',
     hero_role: 'Cử nhân Ngôn ngữ Anh · Chứng chỉ nghiệp vụ sư phạm THCS · Quy trình số & ứng dụng AI',
     hero_sub: 'Gần năm năm giảng dạy tiếng Anh trực tuyến và trực tiếp, đã hoàn thành chứng chỉ nghiệp vụ sư phạm THCS và có kinh nghiệm hỗ trợ phát triển sản phẩm — mang kỹ năng giao tiếp, tổ chức công việc và quy trình ứng dụng AI đến các vị trí hành chính, hỗ trợ giáo dục và sử dụng tiếng Anh.',
@@ -131,6 +160,7 @@
       b.setAttribute('aria-pressed', on);
     });
     if (typeof moveIndicator === 'function') requestAnimationFrame(() => moveIndicator($('.lens-btn.is-active'), false));
+    if (typeof renderWorkflow === 'function') renderWorkflow(currentWf, false);
     if (window.ScrollTrigger) requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 
@@ -211,6 +241,289 @@
     }, 1900);
   }));
 
+  /* ---------- Live Vietnam Clock (GMT+7) ---------- */
+  const clockEl = $('#vn-clock');
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      const now = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+      clockEl.textContent = `${now} GMT+7`;
+    } catch (_) { clockEl.textContent = 'GMT+7'; }
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  /* ---------- Interactive 4-Tab Workflows ---------- */
+  const WF_DATA = {
+    edu: {
+      en: {
+        title: 'Online Learner & Material System (200+ Learners)',
+        tools: 'Google Sheets · LMS · Zoom · AI Drafting',
+        rows: [
+          ['Multi-Day Class Scheduling', 'Recurring weekly slots across primary & secondary learners', '95%+ Attendance', 'teal'],
+          ['Digital Material Customization', 'Reusable slides & worksheets shared across 10+ instructors', 'Standardized', 'blue'],
+          ['Monthly Progress & Parent Notes', 'Structured assessments, error tracking & clear parent updates', '4.8 / 5.0 Rating', 'indigo']
+        ]
+      },
+      vi: {
+        title: 'Hệ thống Theo dõi Học viên & Học liệu (200+ Học viên)',
+        tools: 'Google Sheets · LMS · Zoom · AI',
+        rows: [
+          ['Điều phối lịch dạy định kỳ', 'Quản lý lịch nhiều ngày cho học sinh tiểu học & THCS', '95%+ Chuyên cần', 'teal'],
+          ['Chuẩn hóa học liệu số', 'Slide & phiếu bài tập dùng chung cho hơn 10 giáo viên', 'Chuẩn hóa', 'blue'],
+          ['Báo cáo tháng & phản hồi phụ huynh', 'Đánh giá định kỳ, ghi chú tiến độ rõ ràng từng em', '4.8 / 5.0 Hài lòng', 'indigo']
+        ]
+      }
+    },
+    hr: {
+      en: {
+        title: 'Remote Teacher Headhunting & Screening Pipeline',
+        tools: 'Google Sheets · Competency Rubric · Meet',
+        rows: [
+          ['High-Volume CV Screening', 'Filter teacher applications against language & teaching criteria', 'Structured Rubric', 'blue'],
+          ['Interview Coordination', 'Schedule demo lessons, send reminders & follow up with candidates', 'Zero Missed Slots', 'teal'],
+          ['Evaluation & Recommendations', 'Deliver clear candidate scorecards & hiring notes to management', 'Decision-Ready', 'indigo']
+        ]
+      },
+      vi: {
+        title: 'Quy trình Sàng lọc & Phỏng vấn Giáo viên Từ xa',
+        tools: 'Google Sheets · Bộ tiêu chí · Google Meet',
+        rows: [
+          ['Sàng lọc hồ sơ số lượng lớn', 'Đối chiếu CV ứng viên giáo viên theo tiêu chí ngôn ngữ & sư phạm', 'Tiêu chí rõ ràng', 'blue'],
+          ['Điều phối lịch phỏng vấn', 'Sắp lịch dạy thử, gửi nhắc hẹn và bám sát phản hồi ứng viên', 'Đúng tiến độ', 'teal'],
+          ['Tổng hợp đánh giá & đề xuất', 'Gửi nhận xét có cấu trúc và đề xuất tuyển chọn cho quản lý', 'Sẵn sàng duyệt', 'indigo']
+        ]
+      }
+    },
+    ops: {
+      en: {
+        title: 'Offline Product Sample & Admin Coordination (Lac Ty)',
+        tools: 'MS Excel · Cross-Team Follow-Up · Docs',
+        rows: [
+          ['Sample Timeline Tracking', 'Monitor footwear sample stages & flag upcoming deadlines early', 'On-Time Tracking', 'blue'],
+          ['Cross-Department Communication', 'Bridge updates & documentation between internal production teams', 'Clear Handoffs', 'teal'],
+          ['Admin Records & Reporting', 'Maintain clean files, checklists & daily operational summaries', 'Audit-Ready', 'indigo']
+        ]
+      },
+      vi: {
+        title: 'Điều phối Mẫu Sản phẩm & Hành chính Nhà máy (Lạc Tỷ)',
+        tools: 'MS Excel · Phối hợp đa bộ phận · Hồ sơ',
+        rows: [
+          ['Theo dõi tiến độ mẫu sản phẩm', 'Cập nhật từng công đoạn mẫu giày dép và nhắc mốc deadline', 'Bám sát tiến độ', 'blue'],
+          ['Phối hợp thông tin nội bộ', 'Kết nối tài liệu và trao đổi giữa các bộ phận sản xuất liên quan', 'Thông suốt', 'teal'],
+          ['Lưu trữ hồ sơ & báo cáo ngày', 'Sắp xếp chứng từ, checklist và tổng hợp tiến độ hằng ngày', 'Ngăn nắp', 'indigo']
+        ]
+      }
+    },
+    ppt: {
+      en: {
+        title: 'Automated Slide Design Order Pipeline (139+ Requests)',
+        tools: 'Google Forms → Sheets · PowerPoint · Canva',
+        rows: [
+          ['Auto-Intake & Priority Triage', 'Forms automatically classify Express / Urgent / Standard orders', '139+ Requests', 'blue'],
+          ['Visual Deck & Video Production', 'Clean layouts, typography & animated MP4 slide previews', '46+ Decks · 49+ MP4', 'teal'],
+          ['Revision & Delivery Tracker', 'Status columns track pending feedback, completion & handoff', 'End-to-End', 'indigo']
+        ]
+      },
+      vi: {
+        title: 'Hệ thống Tự động hóa Đơn Thiết kế Slide (139+ Yêu cầu)',
+        tools: 'Google Forms → Sheets · PowerPoint · Canva',
+        rows: [
+          ['Tiếp nhận & phân loại tự động', 'Google Form tự gắn nhãn Đơn siêu tốc / Gấp / Bình thường về Sheet', '139+ Đơn hàng', 'blue'],
+          ['Thiết kế Slide & Video trình chiếu', 'Dàn trang trực quan, xuất trọn bộ PPTX và video MP4 mượt mà', '46+ Bộ · 49+ Video', 'teal'],
+          ['Theo dõi chỉnh sửa & bàn giao', 'Cập nhật trạng thái từng đơn đến khi hoàn tất bàn giao', 'Khép kín', 'indigo']
+        ]
+      }
+    }
+  };
+  let currentWf = 'edu';
+  function renderWorkflow(key, animate = true) {
+    currentWf = key;
+    const stage = $('#wf-stage');
+    if (!stage) return;
+    const d = (WF_DATA[key] || WF_DATA.edu)[lang] || WF_DATA.edu.en;
+    stage.innerHTML = `
+      <div class="wf-meta">
+        <div class="wf-title">${d.title}</div>
+        <span class="wf-tools">${d.tools}</span>
+      </div>
+      <div class="wf-rows">
+        ${d.rows.map(([t, s, b, c]) => `<div class="wf-row"><div><b>${t}</b><span>${s}</span></div><span class="wf-badge ${c}">${b}</span></div>`).join('')}
+      </div>`;
+    if (animate && window.gsap && !RM) {
+      gsap.from('.wf-meta, .wf-row', { y: 14, opacity: 0, duration: .42, stagger: .06, ease: 'power3.out' });
+    }
+  }
+  $$('.wf-tab').forEach(btn => btn.addEventListener('click', () => {
+    $$('.wf-tab').forEach(b => { const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
+    renderWorkflow(btn.dataset.wf, true);
+  }));
+  renderWorkflow('edu', false);
+
+  /* ---------- Lightbox Viewer ---------- */
+  const lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
+  function openLightbox(src, cap) {
+    if (!lb) return;
+    lbImg.src = src; lbImg.alt = cap || ''; lbCap.textContent = cap || '';
+    lb.hidden = false; lb.setAttribute('aria-hidden', 'false');
+    if (window.gsap && !RM) gsap.fromTo('.lb-box', { scale: .92, opacity: 0 }, { scale: 1, opacity: 1, duration: .32, ease: 'power3.out' });
+  }
+  function closeLightbox() { if (!lb || lb.hidden) return; lb.hidden = true; lb.setAttribute('aria-hidden', 'true'); }
+  $$('[data-lightbox]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.lightbox, el.dataset.caption)));
+  lb && lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) closeLightbox(); });
+
+  /* ---------- View-Only Interactive Grade 9 Sample Reader (NO Download) ---------- */
+  const READER_BOOKS = {
+    en9: [
+      {
+        sub: 'TIẾNG ANH 9 · TRANG MẪU 1/3 · NGỮ ÂM (-ED / -ES)',
+        title: 'Khung 5 bước: Cách đọc đuôi -ED & Mẹo nhớ nhanh',
+        html: `
+          <div class="rd-box hl"><b>① Lý thuyết cốt lõi:</b> Đuôi <code>-ed</code> có 3 cách đọc dựa theo <b>âm cuối phát ra</b> (không dựa vào chữ cái viết cuối).</div>
+          <div class="rd-box"><b>③ Mẹo nhớ siêu nhanh:</b><br>• <b>/ɪd/</b>: <i>"Tất Định"</i> → t, d (wanted, needed, decided)<br>• <b>/t/</b>: <i>"Khi Sang Sông Phải Chờ Ship Xe Pha"</i> → k, s, ss, f/ph/gh, ch, sh, x, p<br>• <b>/d/</b>: các âm hữu thanh còn lại (played, lived, studied)</div>
+          <div class="rd-box warn"><b>④ Bẫy hay gặp trong đề:</b> <i>laughed</i> ("gh" đọc /f/ → /t/); <i>danced</i> ("ce" đọc /s/ → /t/); tính từ <i>naked, wicked, learned</i> đọc /ɪd/.</div>`
+      },
+      {
+        sub: 'TIẾNG ANH 9 · TRANG MẪU 2/3 · CHUYỂN ĐỔI THÌ (TRỌNG TÂM)',
+        title: '5 Công thức viết lại câu Hiện tại hoàn thành ↔ Quá khứ đơn',
+        html: `
+          <div class="rd-box"><b>① S + haven't/hasn't + V3 + for + TG</b> ⇔ <b>S + last + V2 + TG + ago</b><br><span class="text-xs text-slate-500">VD: I haven't met Lan for 2 weeks. → I last met Lan 2 weeks ago.</span></div>
+          <div class="rd-box"><b>② S + started/began + V-ing + TG + ago</b> ⇔ <b>S + have/has + V3 + for + TG</b><br><span class="text-xs text-slate-500">VD: He started learning French 3 years ago. → He has learned French for 3 years.</span></div>
+          <div class="rd-box hl"><b>⑤ Quy trình 5 bước làm bài:</b> Gạch chân dấu hiệu thời gian → Xác định thì → Xét chủ ngữ số ít/nhiều → Chia đúng V2/V3 → Đọc lại kiểm tra nghĩa.</div>`
+      },
+      {
+        sub: 'TIẾNG ANH 9 · TRANG MẪU 3/3 · THỬ SỨC TƯƠNG TÁC',
+        title: 'Kiểm tra nhanh từ bộ bài tập (Bấm chọn đáp án)',
+        html: `
+          <div class="rd-box"><b>Câu 1 (Ngữ âm -ED):</b> Chọn từ có phần gạch chân <u>ed</u> phát âm khác:<div class="rd-quiz">
+            <button type="button" class="rd-opt" data-ans="0">A. missed (/t/)</button>
+            <button type="button" class="rd-opt" data-ans="1">B. wanted (/ɪd/) — Đáp án đúng!</button>
+            <button type="button" class="rd-opt" data-ans="0">C. stopped (/t/)</button>
+            <button type="button" class="rd-opt" data-ans="0">D. washed (/t/)</button>
+          </div></div>
+          <div class="rd-box"><b>Câu 2 (Câu điều ước Wish):</b> "She is short." → Viết lại đúng:<div class="rd-quiz">
+            <button type="button" class="rd-opt" data-ans="0">A. She wishes she is taller.</button>
+            <button type="button" class="rd-opt" data-ans="1">B. She wishes she were taller.</button>
+            <button type="button" class="rd-opt" data-ans="0">C. She wish she were taller.</button>
+          </div></div>`
+      }
+    ],
+    math9: [
+      {
+        sub: 'TOÁN 9 (KẾT NỐI TRI THỨC) · TRANG MẪU 1/3 · LỘ TRÌNH 2 TUẦN',
+        title: 'Thiết kế riêng cho học sinh mất gốc (75 trang · Bài 1–17)',
+        html: `
+          <div class="rd-box hl"><b>Cấu trúc 5 phần nhất quán mỗi chương:</b><br>1. Hiểu bản chất bằng lời đơn giản → 2. Công thức cốt lõi (tô nền vàng) → 3. Ví dụ mẫu giải từng bước → 4. Khung "Lỗi sai hay gặp" → 5. Luyện tập 4 mức độ (Siêu dễ → Khá) + Đáp số tự kiểm tra.</div>
+          <div class="rd-box"><b>Phạm vi 5 Chương HK1:</b> Hệ phương trình bậc nhất 2 ẩn · Phương trình & Bất phương trình bậc nhất 1 ẩn · Căn bậc hai & Căn bậc ba · Hệ thức lượng tam giác vuông · Đường tròn & Tiếp tuyến.</div>`
+      },
+      {
+        sub: 'TOÁN 9 · TRANG MẪU 2/3 · MẸO CHỌN CÁCH GIẢI & LỖI HAY GẶP',
+        title: 'Chương I: Hệ phương trình & Bẫy trừ điểm 0,25đ',
+        html: `
+          <div class="rd-box hl"><b>Mẹo chọn cách giải nhanh:</b> Thấy ẩn có hệ số <code>1</code> hoặc <code>−1</code> → dùng <b>phương pháp thế</b>. Thấy hệ số của một ẩn bằng nhau hoặc đối nhau → dùng <b>cộng đại số</b>.</div>
+          <div class="rd-box warn"><b>Lỗi sai hay gặp nhất:</b><br>• Nhân một phương trình với một số nhưng quên nhân vế phải.<br>• Trừ hai phương trình quên đổi dấu: <code>(5x − 2y) − (3x − 4y) = 2x + 2y</code>.<br>• Bài toán thực tế quên đặt điều kiện cho ẩn và quên đối chiếu điều kiện.</div>`
+      },
+      {
+        sub: 'TOÁN 9 · TRANG MẪU 3/3 · LUYỆN TẬP NHANH TƯƠNG TÁC',
+        title: 'Thử ngay 2 câu trắc nghiệm từ Đề kiểm tra thử cuối HK1',
+        html: `
+          <div class="rd-box"><b>Câu 1:</b> Điều kiện xác định của biểu thức <code>√(x − 3)</code> là:<div class="rd-quiz">
+            <button type="button" class="rd-opt" data-ans="0">A. x &gt; 3</button>
+            <button type="button" class="rd-opt" data-ans="1">B. x ≥ 3 (Biểu thức dưới căn không âm)</button>
+            <button type="button" class="rd-opt" data-ans="0">C. x ≤ 3</button>
+          </div></div>
+          <div class="rd-box"><b>Câu 2:</b> Nghiệm của bất phương trình <code>−3x + 6 &gt; 0</code> là:<div class="rd-quiz">
+            <button type="button" class="rd-opt" data-ans="0">A. x &gt; 2</button>
+            <button type="button" class="rd-opt" data-ans="1">B. x &lt; 2 (Chia cho số âm −3 phải đổi chiều!)</button>
+            <button type="button" class="rd-opt" data-ans="0">C. x &gt; −2</button>
+          </div></div>`
+      }
+    ]
+  };
+  const rdModal = $('#reader-modal'), rdContent = $('#rd-content'), rdPager = $('#rd-pager');
+  let rdBook = 'en9', rdPage = 0;
+  function renderReader(animate = true) {
+    if (!rdContent) return;
+    const pages = READER_BOOKS[rdBook] || READER_BOOKS.en9;
+    const p = pages[rdPage];
+    rdContent.innerHTML = `<span class="rd-sub">${p.sub}</span><h4>${p.title}</h4>${p.html}`;
+    rdPager.textContent = `Page ${rdPage + 1} / ${pages.length}`;
+    $('#rd-prev').disabled = rdPage === 0;
+    $('#rd-next').disabled = rdPage === pages.length - 1;
+    $$('.rd-tab').forEach(b => b.classList.toggle('is-active', b.dataset.rdBook === rdBook));
+    $$('.rd-opt', rdContent).forEach(opt => opt.addEventListener('click', () => {
+      const ok = opt.dataset.ans === '1';
+      opt.classList.add(ok ? 'is-right' : 'is-wrong');
+    }));
+    if (animate && window.gsap && !RM) {
+      gsap.fromTo(rdContent, { x: 18, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: 'power3.out' });
+    }
+  }
+  function openReader(book = 'en9') {
+    if (!rdModal) return;
+    rdBook = book; rdPage = 0;
+    rdModal.hidden = false; rdModal.setAttribute('aria-hidden', 'false');
+    renderReader(false);
+    if (window.gsap && !RM) gsap.fromTo('.rd-modal', { scale: .94, y: 18, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .36, ease: 'power3.out' });
+  }
+  function closeReader() { if (!rdModal || rdModal.hidden) return; rdModal.hidden = true; rdModal.setAttribute('aria-hidden', 'true'); }
+  $$('[data-open-reader]').forEach(b => b.addEventListener('click', () => openReader(b.dataset.openReader)));
+  $$('.rd-tab').forEach(b => b.addEventListener('click', () => { rdBook = b.dataset.rdBook; rdPage = 0; renderReader(true); }));
+  $('#rd-prev') && $('#rd-prev').addEventListener('click', () => { if (rdPage > 0) { rdPage--; renderReader(true); } });
+  $('#rd-next') && $('#rd-next').addEventListener('click', () => { const max = READER_BOOKS[rdBook].length - 1; if (rdPage < max) { rdPage++; renderReader(true); } });
+  $('#rd-close') && $('#rd-close').addEventListener('click', closeReader);
+  rdModal && rdModal.addEventListener('click', e => { if (e.target === rdModal) closeReader(); });
+  rdModal && rdModal.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* ---------- Linear-style Command Palette (Ctrl+K / ⌘K) ---------- */
+  const cmdBg = $('#cmd-backdrop'), cmdInput = $('#cmd-input'), cmdList = $('#cmd-list');
+  const CMD_ITEMS = [
+    { label: 'Jump → Interactive Workflows & CV Hub', hint: 'Section', run: () => jumpTo('#workflows') },
+    { label: 'Jump → Projects, Slides & Community', hint: 'Section', run: () => jumpTo('#projects') },
+    { label: 'Jump → Experience & Role Lens', hint: 'Section', run: () => jumpTo('#experience') },
+    { label: 'Jump → Education & Certificates', hint: 'Section', run: () => jumpTo('#education') },
+    { label: 'Open → Grade 9 English Interactive Sample', hint: 'View-Only', run: () => openReader('en9') },
+    { label: 'Open → Grade 9 Math Interactive Sample', hint: 'View-Only', run: () => openReader('math9') },
+    { label: 'Switch Language → English / Tiếng Việt', hint: 'EN / VI', run: () => setLang(lang === 'en' ? 'vi' : 'en') },
+    { label: 'Copy Email → tranhieuhtv.hieu@gmail.com', hint: 'Clipboard', run: () => $('[data-copy]') && $('[data-copy]').click() },
+    { label: 'Download → CV 1 (Education & Teaching)', hint: 'PDF', run: () => triggerDl('cv/CV1-Tran-Minh-Hieu-Education-Teaching.pdf') },
+    { label: 'Download → CV 2 (Recruitment & HR Admin)', hint: 'PDF', run: () => triggerDl('cv/CV2-Tran-Minh-Hieu-Recruitment-HR-Admin.pdf') },
+    { label: 'Download → CV 2B (Operations & Assistant)', hint: 'PDF', run: () => triggerDl('cv/CV2B-Tran-Minh-Hieu-PA-Remote-Operations.pdf') },
+    { label: 'Download → CV VN (Hành chính Tổng vụ)', hint: 'PDF', run: () => triggerDl('cv/CV-VN-Tran-Minh-Hieu-Hanh-Chinh-Tong-Vu-HCNS.pdf') }
+  ];
+  function jumpTo(sel) {
+    const el = $(sel);
+    if (!el) return;
+    window.scrollTo({ top: el.offsetTop - 70, behavior: RM ? 'auto' : 'smooth' });
+  }
+  function triggerDl(href) { const a = document.createElement('a'); a.href = href; a.download = ''; a.click(); }
+  function renderCmd(q = '') {
+    if (!cmdList) return;
+    const f = q.trim().toLowerCase();
+    const list = CMD_ITEMS.filter(x => !f || x.label.toLowerCase().includes(f) || x.hint.toLowerCase().includes(f));
+    cmdList.innerHTML = list.map((x, i) => `<button type="button" class="cmd-item" data-ci="${i}"><span>${x.label}</span><small>${x.hint}</small></button>`).join('') || '<div class="p-4 text-center text-xs text-slate-400">No matching commands</div>';
+    $$('.cmd-item', cmdList).forEach(btn => btn.addEventListener('click', () => {
+      const item = list[+btn.dataset.ci];
+      closeCmd();
+      item && item.run();
+    }));
+  }
+  function openCmd() {
+    if (!cmdBg) return;
+    cmdBg.hidden = false; cmdBg.setAttribute('aria-hidden', 'false');
+    cmdInput.value = ''; renderCmd('');
+    setTimeout(() => cmdInput.focus(), 20);
+    if (window.gsap && !RM) gsap.fromTo('.cmd-modal', { y: -16, scale: .96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .25, ease: 'power3.out' });
+  }
+  function closeCmd() { if (!cmdBg || cmdBg.hidden) return; cmdBg.hidden = true; cmdBg.setAttribute('aria-hidden', 'true'); }
+  $('#cmd-trigger') && $('#cmd-trigger').addEventListener('click', openCmd);
+  cmdBg && cmdBg.addEventListener('click', e => { if (e.target === cmdBg) closeCmd(); });
+  cmdInput && cmdInput.addEventListener('input', e => renderCmd(e.target.value));
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdBg && cmdBg.hidden ? openCmd() : closeCmd(); }
+    if (e.key === 'Escape') { closeCmd(); closeLightbox(); closeReader(); }
+  });
+
   /* ---------- Spotlight ---------- */
   $$('.spot').forEach(card => card.addEventListener('pointermove', e => {
     const r = card.getBoundingClientRect();
@@ -222,6 +535,7 @@
   function finishStatic() {
     preloader && preloader.remove();
     buildManifesto(lang, false);
+    $$('[data-ring]').forEach(c => { c.style.strokeDashoffset = 226.2 * (1 - (+c.dataset.ring) / 100); });
     $$('.tl-dot').forEach(d => d.classList.add('is-lit'));
     $$('.tl-progress').forEach(p => { p.style.transform = 'scaleY(1)'; });
   }
@@ -291,6 +605,15 @@
     };
     $$('.tilt').forEach(el => addTilt(el, 9));
     $$('.tilt-card').forEach(el => addTilt(el, 6));
+
+    // Ambient cursor halo
+    const glow = $('#cursor-glow');
+    if (glow) {
+      document.body.classList.add('has-pointer');
+      const gx = gsap.quickTo(glow, 'x', { duration: .55, ease: 'power3.out' });
+      const gy = gsap.quickTo(glow, 'y', { duration: .55, ease: 'power3.out' });
+      window.addEventListener('pointermove', e => { gx(e.clientX - 220); gy(e.clientY - 220); }, { passive: true });
+    }
   }
 
   // Hero kinetic timeline + Signature preloader (0.8s)
@@ -384,6 +707,15 @@
     ScrollTrigger.create({
       trigger: el, start: 'top 90%', once: true,
       onEnter: () => gsap.to(o, { v: end, duration: 1.5, ease: 'power2.out', onUpdate: () => { el.textContent = prefix + Math.round(o.v); } })
+    });
+  });
+
+  // Animated SVG Impact Rings
+  $$('[data-ring]').forEach(circle => {
+    const target = 226.2 * (1 - (+circle.dataset.ring) / 100);
+    gsap.to(circle, {
+      strokeDashoffset: target, duration: 1.5, ease: 'power3.out',
+      scrollTrigger: { trigger: circle, start: 'top 88%', once: true }
     });
   });
 

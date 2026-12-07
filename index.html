@@ -16,6 +16,8 @@
 <body>
 
 <div id="progress" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <!-- Preloader -->
 <div id="preloader" aria-hidden="true">
@@ -40,11 +42,16 @@
       </a>
       <ul class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
         <li><a class="nav-link" href="#manifesto" data-scroll data-i18n="nav_about">About</a></li>
+        <li><a class="nav-link" href="#workflows" data-scroll data-i18n="nav_work">Workflows</a></li>
+        <li><a class="nav-link" href="#projects" data-scroll data-i18n="nav_proj">Projects</a></li>
         <li><a class="nav-link" href="#experience" data-scroll data-i18n="nav_exp">Experience</a></li>
         <li><a class="nav-link" href="#education" data-scroll data-i18n="nav_edu">Education</a></li>
         <li><a class="nav-link" href="#contact" data-scroll data-i18n="nav_contact">Contact</a></li>
       </ul>
       <div class="flex items-center gap-2">
+        <button type="button" id="cmd-trigger" class="cmd-btn hidden sm:inline-flex" title="Quick Menu (Ctrl+K)" aria-label="Open quick command menu">
+          <span class="mono">⌘K</span>
+        </button>
         <button type="button" id="motion-toggle" class="lang-btn motion-btn" title="Toggle motion" aria-pressed="true">✦</button>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
@@ -68,6 +75,12 @@
     </div>
     <div class="relative mx-auto max-w-6xl px-5 md:px-8 pt-28 md:pt-32 pb-20 grid lg:grid-cols-12 gap-10 lg:gap-6 items-center min-h-[100svh]">
       <div class="lg:col-span-7 hero-copy">
+        <div class="status-pill hero-fade">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="status_avail">Available for daytime &amp; remote roles</span>
+          <span class="status-sep">·</span>
+          <span class="mono" id="vn-clock">GMT+7</span>
+        </div>
         <p class="eyebrow hero-fade" data-i18n="hero_eyebrow">Administrative · Education Support · English Operations</p>
         <h1 class="hero-name font-display" aria-label="Tran Minh Hieu">
           <span class="line"><span class="inner" data-split>TRAN</span></span>
@@ -167,6 +180,264 @@
           <span class="chip alt" aria-hidden="true">Administrative Support</span><span class="chip alt" aria-hidden="true">Lesson Planning</span><span class="chip alt" aria-hidden="true">Progress Tracking</span><span class="chip alt" aria-hidden="true">Cross-Cultural Communication</span><span class="chip alt" aria-hidden="true">Sample Coordination</span>
           <span class="chip alt" aria-hidden="true">Administrative Support</span><span class="chip alt" aria-hidden="true">Lesson Planning</span><span class="chip alt" aria-hidden="true">Progress Tracking</span><span class="chip alt" aria-hidden="true">Cross-Cultural Communication</span><span class="chip alt" aria-hidden="true">Sample Coordination</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WORKFLOWS & CV HUB -->
+  <section id="workflows" class="relative py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="reveal max-w-2xl">
+        <p class="kicker mono" data-i18n="wf_kicker">02.5 — Interactive Proof</p>
+        <h2 class="h2 font-display" data-i18n="wf_title">How I actually keep work running.</h2>
+        <p class="mt-4 text-slate-600" data-i18n="wf_sub">Click through real workflows I manage daily — plus download the exact 1-page ATS resume tailored to the role you are hiring for.</p>
+      </div>
+
+      <div class="mt-10 grid lg:grid-cols-12 gap-5">
+        <!-- Interactive Workflow Window -->
+        <div class="lg:col-span-8 glass wf-shell reveal">
+          <div class="wf-bar">
+            <div class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="wf-tabs" role="tablist" aria-label="Workflow switcher">
+              <button type="button" role="tab" class="wf-tab is-active" data-wf="edu" aria-selected="true" data-i18n="wf_t1">01 · Learner Tracker</button>
+              <button type="button" role="tab" class="wf-tab" data-wf="hr" aria-selected="false" data-i18n="wf_t2">02 · Hiring Pipeline</button>
+              <button type="button" role="tab" class="wf-tab" data-wf="ops" aria-selected="false" data-i18n="wf_t3">03 · Sample &amp; Admin</button>
+              <button type="button" role="tab" class="wf-tab" data-wf="ppt" aria-selected="false" data-i18n="wf_t4">04 · Slide Orders</button>
+            </div>
+          </div>
+          <div class="wf-body" id="wf-stage">
+            <!-- Populated & animated via JS -->
+          </div>
+        </div>
+
+        <!-- Animated Impact Rings (Dark Linear Card) -->
+        <div class="lg:col-span-4 impact-card reveal">
+          <p class="mono text-xs uppercase tracking-widest text-sky-300" data-i18n="imp_kicker">Verified Track Record</p>
+          <h3 class="font-display text-xl font-bold text-white mt-2" data-i18n="imp_title">Consistent delivery, measured.</h3>
+          <div class="mt-6 grid grid-cols-2 gap-4">
+            <div class="ring-box">
+              <svg viewBox="0 0 88 88" class="ring-svg" aria-hidden="true">
+                <circle cx="44" cy="44" r="36" class="ring-bg"/>
+                <circle cx="44" cy="44" r="36" class="ring-fg" data-ring="95"/>
+              </svg>
+              <div class="ring-val mono">95%+</div>
+              <p class="ring-lbl" data-i18n="imp_att">Attendance</p>
+            </div>
+            <div class="ring-box">
+              <svg viewBox="0 0 88 88" class="ring-svg" aria-hidden="true">
+                <circle cx="44" cy="44" r="36" class="ring-bg"/>
+                <circle cx="44" cy="44" r="36" class="ring-fg teal" data-ring="96"/>
+              </svg>
+              <div class="ring-val mono">4.8/5</div>
+              <p class="ring-lbl" data-i18n="imp_sat">Satisfaction</p>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs mono text-slate-300">
+            <span data-i18n="imp_mat">Shared materials adopted</span>
+            <span class="text-teal-300 font-semibold">10+ instructors</span>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-xs mono text-slate-300">
+            <span data-i18n="imp_award">Educa recognition</span>
+            <span class="text-sky-300 font-semibold">Top Tutor 24–25</span>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-xs mono text-slate-300">
+            <span data-i18n="imp_ppt">Slide decks delivered</span>
+            <span class="text-indigo-300 font-semibold">46+ decks · 139+ reqs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Multi-CV Download Hub -->
+      <div class="mt-5 glass cv-hub reveal">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <p class="mono text-xs uppercase tracking-widest text-blue-700" data-i18n="hub_kicker">Tailored ATS Resume Pack</p>
+            <h3 class="font-display text-lg md:text-xl font-bold mt-1" data-i18n="hub_title">Pick the exact 1-page CV for your role</h3>
+          </div>
+          <span class="mono text-xs text-slate-500" data-i18n="hub_meta">1-page A4 · ATS-selectable PDF · Updated Dec 2026</span>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <a class="cv-item spot" href="cv/CV1-Tran-Minh-Hieu-Education-Teaching.pdf" download>
+            <span class="cv-tag mono">CV 1 · EN</span>
+            <strong class="font-display" data-i18n="cv1_t">Education &amp; Teaching</strong>
+            <span class="cv-sub" data-i18n="cv1_s">English Tutor, Coordinator, Learner Support</span>
+          </a>
+          <a class="cv-item spot" href="cv/CV2-Tran-Minh-Hieu-Recruitment-HR-Admin.pdf" download>
+            <span class="cv-tag mono">CV 2 · EN</span>
+            <strong class="font-display" data-i18n="cv2_t">Recruitment &amp; HR Admin</strong>
+            <span class="cv-sub" data-i18n="cv2_s">Headhunting, Screening, Office Support</span>
+          </a>
+          <a class="cv-item spot" href="cv/CV2B-Tran-Minh-Hieu-PA-Remote-Operations.pdf" download>
+            <span class="cv-tag mono">CV 2B · EN</span>
+            <strong class="font-display" data-i18n="cv2b_t">Operations &amp; Assistant</strong>
+            <span class="cv-sub" data-i18n="cv2b_s">Remote Ops, Scheduling, Coordination</span>
+          </a>
+          <a class="cv-item spot" href="cv/CV-VN-Tran-Minh-Hieu-Hanh-Chinh-Tong-Vu-HCNS.pdf" download>
+            <span class="cv-tag mono teal">CV VN · VI</span>
+            <strong class="font-display" data-i18n="cvvn_t">Hành chính &amp; Tổng vụ</strong>
+            <span class="cv-sub" data-i18n="cvvn_s">Bản Tiếng Việt cho doanh nghiệp VN</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS, SLIDE STUDIO, GRADE 9 VIEW-ONLY READER & COMMUNITY -->
+  <section id="projects" class="relative py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 md:px-8">
+      <div class="reveal max-w-2xl">
+        <p class="kicker mono" data-i18n="pr_kicker">03 — Projects &amp; Showcase</p>
+        <h2 class="h2 font-display" data-i18n="pr_title">Real tools, slide craft &amp; learning systems.</h2>
+        <p class="mt-4 text-slate-600" data-i18n="pr_sub">Live web apps I built, interactive study-guide previews, PowerPoint decks, and communities I nurture.</p>
+      </div>
+
+      <!-- 2 Featured Live Web Apps -->
+      <div class="mt-10 grid lg:grid-cols-2 gap-5">
+        <article class="glass proj-card spot reveal tilt-card">
+          <div class="browser-frame" data-lightbox="assets/proj-lopkem.jpg" data-caption="Lớp Kèm Online 1-1 — Google Apps Script + Sheets + Calendar">
+            <div class="bf-bar"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bf-url mono">script.google.com · Teaching OS</span><span class="bf-zoom mono">⤢</span></div>
+            <div class="bf-img"><img src="assets/proj-lopkem.jpg" alt="Lớp Kèm Online 1-1 Google Apps Script Web App" loading="lazy"></div>
+          </div>
+          <div class="proj-body">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="live-badge mono"><b class="bdot"></b>LIVE APP</span>
+              <span class="proj-stack mono">Apps Script · Sheets · Calendar · Meet</span>
+            </div>
+            <h3 class="font-display text-xl font-bold mt-3" data-i18n="p1_t">1-on-1 Online Class &amp; Grade 10 Prep OS</h3>
+            <p class="mt-2 text-slate-600 text-sm" data-i18n="p1_d">Real-time teaching web app synced 100% with Google Sheets &amp; Calendar — featuring a Pomodoro timer, Meet schedule, Unit English practice, and automated score tracking.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a class="btn btn-sm btn-primary magnetic" href="https://script.google.com/macros/s/AKfycbzZSSgvnGoELm9Oz20IAyUMkCjTMVfu6lr6A1QOILLPMLS9IwsEOVDVaCQ-Q9Olk5RXOg/exec" target="_blank" rel="noopener"><span data-i18n="p_live">Open Live App ↗</span></a>
+              <button type="button" class="btn btn-sm btn-ghost" data-lightbox="assets/proj-lopkem.jpg" data-caption="Lớp Kèm Online 1-1 — Google Apps Script + Sheets + Calendar"><span data-i18n="p_zoom">Preview UI</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass proj-card spot reveal tilt-card">
+          <div class="browser-frame" data-lightbox="assets/proj-vutru.jpg" data-caption="Vũ Trụ Trả Lời — Interactive Reflection Web App (Cloudflare Workers)">
+            <div class="bf-bar"><span class="wf-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="bf-url mono">vu-tru-tra-loi.workers.dev</span><span class="bf-zoom mono">⤢</span></div>
+            <div class="bf-img"><img src="assets/proj-vutru.jpg" alt="Vũ Trụ Trả Lời Interactive Web App" loading="lazy"></div>
+          </div>
+          <div class="proj-body">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="live-badge mono"><b class="bdot"></b>LIVE APP</span>
+              <span class="proj-stack mono">Cloudflare Workers · GitHub · 3D UI</span>
+            </div>
+            <h3 class="font-display text-xl font-bold mt-3" data-i18n="p2_t">Vũ Trụ Trả Lời — Interactive Reflection App</h3>
+            <p class="mt-2 text-slate-600 text-sm" data-i18n="p2_d">Interactive nocturnal sanctuary web app deployed on Cloudflare Workers &amp; GitHub with a 3D 22-card fan spread, ambient soundscapes, and personal reflection journaling.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a class="btn btn-sm btn-primary magnetic" href="https://vu-tru-tra-loi.minghius29072003.workers.dev/" target="_blank" rel="noopener"><span data-i18n="p_live">Open Live App ↗</span></a>
+              <button type="button" class="btn btn-sm btn-ghost" data-lightbox="assets/proj-vutru.jpg" data-caption="Vũ Trụ Trả Lời — Interactive Reflection Web App"><span data-i18n="p_zoom">Preview UI</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Grade 9 Interactive View-Only Sample Reader Banner -->
+      <div class="mt-5 reader-banner reveal">
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="lock-badge mono">🔒 VIEW-ONLY INTERACTIVE SAMPLE</span>
+              <span class="proj-stack mono dark-pill">55-Page English · 75-Page Math</span>
+            </div>
+            <h3 class="font-display text-2xl md:text-3xl font-bold text-white mt-3" data-i18n="g9_t">Grade 9 Exam Prep — Structured Study Guides</h3>
+            <p class="mt-3 text-slate-300 text-sm md:text-base" data-i18n="g9_d">Self-authored 5-step pedagogy guides for Grade 9 final &amp; entrance-exam prep (English 9 &amp; Math 9 — Kết nối tri thức). Protected view-only interactive reader with flip pages and live mini-quiz right inside your browser.</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button type="button" class="btn btn-primary magnetic" data-open-reader="en9"><span data-i18n="g9_btn1">Read English 9 Sample ✦</span></button>
+              <button type="button" class="btn btn-ghost magnetic" data-open-reader="math9"><span data-i18n="g9_btn2">Read Math 9 Sample ✦</span></button>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="doc-stack">
+              <div class="doc-sheet s1" data-open-reader="en9">
+                <span class="mono text-[10px] text-blue-700 font-semibold">TIẾNG ANH 9 · 55 TRANG</span>
+                <strong class="font-display text-sm mt-1 block">① Lý thuyết → ② Công thức → ③ Mẹo nhớ → ④ Lỗi hay gặp → ⑤ Các bước làm bài</strong>
+                <p class="text-xs text-slate-500 mt-2">12 chủ điểm ngữ pháp · Ngữ âm -ED/-ES · Đọc hiểu &amp; Bài tập</p>
+              </div>
+              <div class="doc-sheet s2" data-open-reader="math9">
+                <span class="mono text-[10px] text-teal-700 font-semibold">TOÁN 9 · 75 TRANG</span>
+                <strong class="font-display text-sm mt-1 block">Đề cương cho học sinh mất gốc (Bài 1–17 · 5 Chương)</strong>
+                <p class="text-xs text-slate-500 mt-2">Ô tự làm bài · Luyện tập nhanh · Đề thi thử &amp; Lời giải chi tiết</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PowerPoint & Slide Design Studio Gallery -->
+      <div class="mt-5 glass slide-studio reveal">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="mono text-xs uppercase tracking-widest text-blue-700" data-i18n="sl_kicker">PowerPoint &amp; Visual Design Studio</p>
+            <h3 class="font-display text-xl md:text-2xl font-bold mt-1" data-i18n="sl_title">46+ Slide Decks · 49+ Animated Videos · 139+ Requests Managed</h3>
+            <p class="text-sm text-slate-600 mt-1" data-i18n="sl_sub">Custom presentation design for educators &amp; students, tracked end-to-end via an automated Google Forms → Sheets order pipeline. Click any slide to zoom.</p>
+          </div>
+          <span class="mono text-xs px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">HD Previews · Client-Safe</span>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <figure class="slide-card" data-lightbox="assets/slide-1.jpg" data-caption="Day 25 — Error Analysis &amp; Corrective Feedback (Applied Linguistics)">
+            <img src="assets/slide-1.jpg" alt="Day 25 Error Analysis Slide" loading="lazy">
+            <figcaption class="mono">Day 25 · Error Analysis</figcaption>
+          </figure>
+          <figure class="slide-card" data-lightbox="assets/slide-2.jpg" data-caption="Day 26 — English Teaching Slide Deck">
+            <img src="assets/slide-2.jpg" alt="Day 26 Teaching Slide" loading="lazy">
+            <figcaption class="mono">Day 26 · ELT Visual Deck</figcaption>
+          </figure>
+          <figure class="slide-card" data-lightbox="assets/slide-3.jpg" data-caption="Day 27 — English Pedagogy Slide Deck">
+            <img src="assets/slide-3.jpg" alt="Day 27 Pedagogy Slide" loading="lazy">
+            <figcaption class="mono">Day 27 · Classroom Craft</figcaption>
+          </figure>
+          <figure class="slide-card" data-lightbox="assets/slide-4.jpg" data-caption="Nước Biển và Đại Dương — Visual Geography Slide">
+            <img src="assets/slide-4.jpg" alt="Visual Geography Slide" loading="lazy">
+            <figcaption class="mono">Visual Deck · Geography</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- 3 Systems & Research Prototypes -->
+      <div class="mt-5 grid md:grid-cols-3 gap-4">
+        <article class="glass spot card reveal">
+          <span class="sys-badge blue mono">AUTOMATION SYSTEM</span>
+          <h3 class="card-title font-display mt-3">MASTER_SKILL V1.2 &amp; LEARNING OS</h3>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="sys1_d">Automated Grades 6–9 English content &amp; curriculum workflows built on Google Apps Script, Gemini Notebook, and NotebookLM.</p>
+        </article>
+        <article class="glass spot card reveal">
+          <span class="sys-badge amber mono">IN DEVELOPMENT · PRIVATE</span>
+          <h3 class="card-title font-display mt-3">Mastery English</h3>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="sys2_d">AI-integrated English learning platform under active development across Google Workspace (Apps Script, Sheets, Forms, Docs, Slides), NotebookLM &amp; Antigravity.</p>
+        </article>
+        <article class="glass spot card reveal">
+          <span class="sys-badge indigo mono">IN DEVELOPMENT · TESOL RESEARCH</span>
+          <h3 class="card-title font-display mt-3" data-i18n="sys3_t">Assessment &amp; Interactive Learning Games</h3>
+          <p class="mt-2 text-sm text-slate-600" data-i18n="sys3_d">Interactive HTML review tools, PowerPoint games, and qualitative grammar assessments supporting secondary teaching and TESOL Master's research.</p>
+        </article>
+      </div>
+
+      <!-- Community & 2nd Portrait Strip -->
+      <div class="mt-5 grid lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-4 glass p-3 flex items-center gap-4 reveal">
+          <div class="mini-portrait"><img src="assets/hieu-2.jpg" alt="Tran Minh Hieu smiling" loading="lazy"></div>
+          <div>
+            <p class="mono text-[11px] text-blue-700 uppercase tracking-wider" data-i18n="cm_who">Beyond the desk</p>
+            <h4 class="font-display font-bold text-base mt-0.5" data-i18n="cm_quote">Sharing practical tools &amp; calm learning habits.</h4>
+            <p class="text-xs text-slate-500 mt-1.5" data-i18n="cm_sub">Creator · Community Host · Lifelong Learner</p>
+          </div>
+        </div>
+        <a class="lg:col-span-3 glass spot card cm-link reveal" href="https://www.threads.com/@tranminghius" target="_blank" rel="noopener">
+          <span class="mono text-xs text-blue-700">THREADS · 541 FOLLOWERS</span>
+          <strong class="font-display text-base mt-1.5 block">@tranminghius ↗</strong>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="cm_th">Book notes, English teaching insights &amp; self-designed slide previews.</p>
+        </a>
+        <div class="lg:col-span-2 glass spot card reveal">
+          <span class="mono text-xs text-teal-700">TIKTOK SERIES</span>
+          <strong class="font-display text-base mt-1.5 block">Học bài cùng Ming Hius</strong>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="cm_tt">100-day grammar &amp; self-growth video series.</p>
+        </div>
+        <a class="lg:col-span-3 glass spot card cm-link reveal" href="https://zalo.me/g/ljdsydyb4zcks48pciff" target="_blank" rel="noopener">
+          <span class="mono text-xs text-indigo-700">ZALO COMMUNITY</span>
+          <strong class="font-display text-base mt-1.5 block" data-i18n="cm_zl_t">Góc nhỏ GV Tiếng Anh THCS ↗</strong>
+          <p class="text-xs text-slate-600 mt-1" data-i18n="cm_zl">Peer community for secondary English teachers sharing materials &amp; tips.</p>
+        </a>
       </div>
     </div>
   </section>
@@ -388,10 +659,61 @@
         <a class="btn btn-ghost magnetic" href="https://zalo.me/84901632654" target="_blank" rel="noopener"><span data-i18n="btn_zalo">Zalo Contact</span></a>
       </div>
       <p class="mt-10 mono text-sm text-slate-400 reveal">tranhieuhtv.hieu@gmail.com &nbsp;·&nbsp; Zalo +84 901 632 654</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-2.5 reveal">
+        <span class="qc-pill mono" data-i18n="qc1">Timezone: GMT+7 (Vietnam)</span>
+        <span class="qc-pill mono" data-i18n="qc2">Schedule: Daytime &amp; Flexible Remote</span>
+        <span class="qc-pill mono" data-i18n="qc3">Languages: VI · EN · CN (Basic)</span>
+      </div>
     </div>
-    <p class="relative mt-20 text-center mono text-xs text-slate-500">© 2026 Tran Minh Hieu</p>
+    <p class="relative mt-20 text-center mono text-xs text-slate-500">© 2026 Tran Minh Hieu · <span class="opacity-75">Press Ctrl+K / ⌘K for Quick Menu</span></p>
   </section>
 </main>
+
+<!-- Linear-style Command Palette (Ctrl+K / ⌘K) -->
+<div id="cmd-backdrop" class="cmd-backdrop" hidden aria-hidden="true">
+  <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick command menu">
+    <div class="cmd-head">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-slate-400" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off">
+      <kbd class="cmd-kbd mono">ESC</kbd>
+    </div>
+    <div id="cmd-list" class="cmd-list"></div>
+  </div>
+</div>
+
+<!-- Image Lightbox Modal -->
+<div id="lightbox" class="lb-backdrop" hidden aria-hidden="true">
+  <button type="button" class="lb-close" aria-label="Close preview">✕</button>
+  <figure class="lb-box">
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-cap" class="mono"></figcaption>
+  </figure>
+</div>
+
+<!-- View-Only Interactive Grade 9 Sample Reader Modal (NO download) -->
+<div id="reader-modal" class="rd-backdrop" hidden aria-hidden="true">
+  <div class="rd-modal" role="dialog" aria-modal="true" aria-label="Grade 9 Interactive Sample Reader">
+    <div class="rd-head">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="lock-badge mono">🔒 VIEW-ONLY</span>
+        <div class="rd-switch" role="tablist">
+          <button type="button" class="rd-tab is-active" data-rd-book="en9">Tiếng Anh 9 (55p)</button>
+          <button type="button" class="rd-tab" data-rd-book="math9">Toán 9 (75p)</button>
+        </div>
+      </div>
+      <button type="button" id="rd-close" class="rd-close" aria-label="Close reader">✕</button>
+    </div>
+    <div class="rd-stage" id="rd-stage">
+      <div class="rd-watermark" aria-hidden="true">© TRAN MINH HIEU · SAMPLE ONLY · DO NOT REDISTRIBUTE</div>
+      <div id="rd-content" class="rd-content"></div>
+    </div>
+    <div class="rd-foot">
+      <button type="button" id="rd-prev" class="btn btn-sm btn-ghost">← Prev</button>
+      <span id="rd-pager" class="mono text-xs text-slate-500">Page 1 / 3</span>
+      <button type="button" id="rd-next" class="btn btn-sm btn-primary">Next →</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
