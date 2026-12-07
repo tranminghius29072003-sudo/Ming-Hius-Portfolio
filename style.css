@@ -290,10 +290,13 @@ button.wf-tab.is-active,button.wf-tab.is-active:hover{background-color:var(--cob
 /* PowerPoint Studio */
 .slide-studio{padding:1.5rem}
 @media(min-width:768px){.slide-studio{padding:1.85rem}}
-.slide-card{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0F172A;cursor:zoom-in;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .3s}
+.slide-card{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0F172A;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .3s}
 .slide-card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--cobalt);box-shadow:0 20px 40px -18px rgba(29,78,216,.45)}
-.slide-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .5s ease}
+.slide-thumb{position:relative;overflow:hidden;aspect-ratio:16/9;background:#0B1120}
+.slide-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
 .slide-card:hover img{transform:scale(1.05)}
+.slide-count{position:absolute;right:.55rem;bottom:.55rem;font-size:10px;padding:.2rem .55rem;border-radius:999px;background:rgba(15,23,42,.82);color:#fff;border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.slide-card:hover .slide-count{background:var(--cobalt);border-color:var(--cobalt)}
 .slide-card figcaption{padding:.5rem .75rem;font-size:11px;color:#E2E8F0;background:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* System badges & Community */
@@ -315,19 +318,26 @@ button.wf-tab.is-active,button.wf-tab.is-active:hover{background-color:var(--cob
 .lb-box img{width:100%;max-height:78vh;object-fit:contain;border-radius:16px;box-shadow:0 30px 90px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.15)}
 .lb-box figcaption{margin-top:.85rem;font-size:12px;color:#CBD5E1}
 
-/* View-Only Protected Interactive Reader Modal */
-.rd-backdrop{position:fixed;inset:0;z-index:96;background:rgba(7,11,22,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:1rem}
+/* Interactive Document Reader Modal (PDF.js + Quiz + Download) */
+.rd-backdrop{position:fixed;inset:0;z-index:96;background:rgba(7,11,22,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:.75rem}
 .rd-backdrop[hidden]{display:none}
-.rd-modal{width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:0 36px 90px -24px rgba(0,0,0,.6);overflow:hidden;-webkit-user-select:none;user-select:none}
-.rd-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1.2rem;background:#0F172A;color:#fff}
+.rd-modal{width:100%;max-width:780px;max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:22px;border:1px solid var(--line);box-shadow:0 36px 90px -24px rgba(0,0,0,.6);overflow:hidden}
+.rd-modal-lg{max-width:940px;height:90vh}
+.rd-head{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding:.8rem 1.1rem;background:#0F172A;color:#fff}
 .rd-switch{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
-.rd-tab{border:0;background:transparent;color:#CBD5E1;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:.35rem .8rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
-.rd-tab.is-active{background:#fff;color:var(--cobalt)}
+button.rd-tab{border:0;background-color:transparent;color:#CBD5E1;font:600 12px 'Plus Jakarta Sans',sans-serif;padding:.35rem .78rem;border-radius:999px;cursor:pointer;transition:background-color .2s,color .2s}
+button.rd-tab.is-active{background-color:#fff;color:var(--cobalt)}
+.rd-dl{display:inline-flex;align-items:center;gap:.3rem;font-size:11px;padding:.34rem .7rem;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#E2E8F0;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.rd-dl:hover{background:rgba(255,255,255,.18);border-color:#7DD3FC;color:#fff}
+.rd-dl.dk-dl-accent{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.rd-dl.dk-dl-accent:hover{background:#2563EB}
 .rd-close{width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;transition:background .2s}
 .rd-close:hover{background:rgba(255,255,255,.15)}
-.rd-stage{position:relative;flex:1;overflow-y:auto;padding:1.5rem 1.6rem;background:linear-gradient(180deg,#F8FAFC,#fff)}
-.rd-watermark{position:sticky;top:45%;text-align:center;font:700 13px 'JetBrains Mono',monospace;letter-spacing:.18em;color:rgba(29,78,216,.07);pointer-events:none;transform:rotate(-16deg);z-index:2;height:0;overflow:visible}
-.rd-content{position:relative;z-index:1}
+.rd-stage{position:relative;flex:1;overflow:auto;padding:1.25rem;background:#E2E8F0;display:flex;flex-direction:column;align-items:center}
+.rd-pdf-wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-height:420px}
+.rd-canvas{max-width:100%;height:auto!important;background:#fff;border-radius:10px;box-shadow:0 22px 55px -20px rgba(15,23,42,.45);display:block}
+.rd-loading{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:.65rem 1.15rem;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font-size:12px;z-index:5;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.rd-content{position:relative;z-index:1;width:100%;max-width:720px}
 .rd-content h4{margin:0 0 .5rem;font:800 1.2rem 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
 .rd-content .rd-sub{font:500 12px 'JetBrains Mono',monospace;color:var(--cobalt);margin-bottom:1rem;display:block}
 .rd-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.85rem}
@@ -341,5 +351,30 @@ button.wf-tab.is-active,button.wf-tab.is-active:hover{background-color:var(--cob
 .rd-fb{margin-top:.6rem;padding:.55rem .8rem;border-radius:10px;font:500 12.5px 'Inter',sans-serif;line-height:1.45}
 .rd-fb.ok{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
 .rd-fb.err{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
-.rd-foot{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;border-top:1px solid var(--line);background:#F8FAFC}
+.rd-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.75rem 1.1rem;border-top:1px solid var(--line);background:#F8FAFC}
+.rd-jump{display:inline-flex;align-items:center;gap:.4rem;font-size:12px;color:var(--muted)}
+.rd-jump input{width:54px;padding:.24rem .4rem;border:1px solid var(--line);border-radius:8px;text-align:center;font:600 12px 'JetBrains Mono',monospace;color:var(--ink);background:#fff}
+.rd-zoom{display:inline-flex;align-items:center;gap:.25rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 6px;font-size:11px;color:var(--ink)}
+.rd-zoom button{width:24px;height:24px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.rd-zoom button:hover{background:#EFF6FF;color:var(--cobalt)}
+
+/* Interactive PowerPoint Slide Deck Player Modal */
+.dk-backdrop{position:fixed;inset:0;z-index:97;background:rgba(5,9,18,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;padding:.75rem}
+.dk-backdrop[hidden]{display:none}
+.dk-modal{width:100%;max-width:1120px;max-height:94vh;display:flex;flex-direction:column;background:#0B1120;border:1px solid rgba(255,255,255,.14);border-radius:22px;box-shadow:0 40px 100px -20px rgba(0,0,0,.85);overflow:hidden}
+.dk-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.8rem 1.15rem;background:#0F172A;border-bottom:1px solid rgba(255,255,255,.1)}
+.dk-badge{font-size:10px;padding:.2rem .55rem;border-radius:999px;background:rgba(56,189,248,.16);color:#7DD3FC;border:1px solid rgba(125,211,252,.3)}
+.dk-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;padding:1rem 3.5rem;background:#070B16;overflow:hidden}
+.dk-stage img{max-width:100%;max-height:66vh;aspect-ratio:16/9;object-fit:contain;border-radius:12px;box-shadow:0 24px 70px -18px rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.12);background:#0F172A}
+.dk-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.75);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s,border-color .2s;z-index:3}
+.dk-nav:hover{background:var(--cobalt);border-color:var(--cobalt);transform:translateY(-50%) scale(1.08)}
+.dk-nav.prev{left:.85rem}
+.dk-nav.next{right:.85rem}
+.dk-thumbs{display:flex;gap:.5rem;padding:.75rem 1rem;background:#0F172A;border-top:1px solid rgba(255,255,255,.1);overflow-x:auto;scrollbar-width:thin}
+.dk-thumb{position:relative;flex:none;width:104px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:#1E293B;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s,transform .2s}
+.dk-thumb:hover{opacity:.92;transform:translateY(-2px)}
+.dk-thumb.is-active{opacity:1;border-color:#38BDF8;box-shadow:0 0 0 2px rgba(56,189,248,.3)}
+.dk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-thumb span{position:absolute;left:4px;bottom:3px;font:600 9px 'JetBrains Mono',monospace;color:#fff;background:rgba(15,23,42,.78);padding:1px 4px;border-radius:4px}
+@media(max-width:640px){.dk-stage{padding:.75rem 2.75rem}.dk-nav{width:34px;height:34px;font-size:18px}}
 

@@ -40,10 +40,11 @@
     p1_t: 'Hệ thống Lớp Kèm Online 1-1 & Ôn thi Lớp 10', p1_d: 'Web app giảng dạy đồng bộ 100% Google Sheets & Calendar — tích hợp đồng hồ Pomodoro, lịch Google Meet, luyện Tiếng Anh theo Unit và đẩy điểm tự động.',
     p2_t: 'Vũ Trụ Trả Lời — Web App Tương Tác & Tĩnh Tâm', p2_d: 'Ứng dụng web tương tác triển khai trên Cloudflare Workers & GitHub với bàn xòe quạt 22 lá 3D, âm cảnh thư giãn và nhật ký soi chiếu cá nhân.',
     p_live: 'Mở ứng dụng ↗', p_zoom: 'Xem giao diện',
-    g9_t: 'Ôn thi Lớp 9 — Học liệu Cấu trúc 5 Bước (Mẫu tương tác)', g9_d: 'Hai bộ đề cương tự biên soạn cho học sinh lớp 9 (Tiếng Anh 9 · 55 trang & Toán 9 Kết nối tri thức · 75 trang). Xem trực tiếp và làm thử câu hỏi tương tác ngay trên web (không cho tải file gốc).',
-    g9_btn1: 'Đọc mẫu Tiếng Anh 9 ✦', g9_btn2: 'Đọc mẫu Toán 9 ✦',
+    g9_t: 'Ôn thi Lớp 9 — Trọn bộ Đề cương Tương tác & Tải về', g9_d: 'Hai bộ đề cương tự biên soạn theo quy trình 5 bước (Tiếng Anh 9 · 55 trang & Toán 9 Kết nối tri thức · 75 trang). Lật xem từng trang thật ngay trên trình duyệt, làm thử Mini-Quiz hoặc tải trực tiếp file gốc.',
+    g9_btn1: 'Đọc Tiếng Anh 9 (55tr) ✦', g9_btn2: 'Đọc Toán 9 (75tr) ✦',
+    g9_dl1: '↓ Tải Tiếng Anh .DOCX', g9_dl2: '↓ Tải Toán .PDF',
     sl_kicker: 'PowerPoint & Thiết kế Bài giảng', sl_title: '46+ Bộ Slide · 49+ Video Trình chiếu · 139+ Đơn hàng',
-    sl_sub: 'Thiết kế slide chuyên nghiệp cho giáo viên & học sinh, quản lý tự động từ Google Forms sang Google Sheets. Bấm vào từng slide để phóng to.',
+    sl_sub: 'Bấm vào bất kỳ bộ nào để mở trình chiếu tương tác (163 slide HD thật từ 4 bộ hoàn chỉnh) — lật bằng phím ← →, tự động chạy, hoặc tải file .PPTX gốc.',
     sys1_d: 'Hệ thống tự động hóa nội dung và chương trình giảng dạy Tiếng Anh lớp 6–9 trên Google Apps Script, Gemini Notebook & NotebookLM.',
     sys2_d: 'Nền tảng học Tiếng Anh tích hợp AI đang phát triển trên hệ sinh thái Google Workspace (Apps Script, Sheets, Forms, Docs, Slides), NotebookLM & Antigravity.',
     sys3_t: 'Công cụ Đánh giá & Game Học tập Tương tác', sys3_d: 'Ứng dụng HTML ôn tập, trò chơi PowerPoint và bài tập đánh giá ngữ pháp THCS phục vụ giảng dạy và nghiên cứu Thạc sĩ TESOL.',
@@ -365,6 +366,7 @@
   function syncScrollLock() {
     const anyOpen = ($('#lightbox') && !$('#lightbox').hidden) ||
                     ($('#reader-modal') && !$('#reader-modal').hidden) ||
+                    ($('#deck-modal') && !$('#deck-modal').hidden) ||
                     ($('#cmd-backdrop') && !$('#cmd-backdrop').hidden);
     if (anyOpen) {
       document.body.style.overflow = 'hidden';
@@ -388,102 +390,141 @@
   $$('[data-lightbox]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.lightbox, el.dataset.caption)));
   lb && lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) closeLightbox(); });
 
-  /* ---------- View-Only Interactive Grade 9 Sample Reader (NO Download) ---------- */
-  const READER_BOOKS = {
-    en9: [
-      {
-        sub: 'TIẾNG ANH 9 · TRANG MẪU 1/3 · NGỮ ÂM (-ED / -ES)',
-        title: 'Khung 5 bước: Cách đọc đuôi -ED & Mẹo nhớ nhanh',
-        html: `
-          <div class="rd-box hl"><b>① Lý thuyết cốt lõi:</b> Đuôi <code>-ed</code> có 3 cách đọc dựa theo <b>âm cuối phát ra</b> (không dựa vào chữ cái viết cuối).</div>
-          <div class="rd-box"><b>③ Mẹo nhớ siêu nhanh:</b><br>• <b>/ɪd/</b>: <i>"Tất Định"</i> → t, d (wanted, needed, decided)<br>• <b>/t/</b>: <i>"Khi Sang Sông Phải Chờ Ship Xe Pha"</i> → k, s, ss, f/ph/gh, ch, sh, x, p<br>• <b>/d/</b>: các âm hữu thanh còn lại (played, lived, studied)</div>
-          <div class="rd-box warn"><b>④ Bẫy hay gặp trong đề:</b> <i>laughed</i> ("gh" đọc /f/ → /t/); <i>danced</i> ("ce" đọc /s/ → /t/); tính từ <i>naked, wicked, learned</i> đọc /ɪd/.</div>`
-      },
-      {
-        sub: 'TIẾNG ANH 9 · TRANG MẪU 2/3 · CHUYỂN ĐỔI THÌ (TRỌNG TÂM)',
-        title: '5 Công thức viết lại câu Hiện tại hoàn thành ↔ Quá khứ đơn',
-        html: `
-          <div class="rd-box"><b>① S + haven't/hasn't + V3 + for + TG</b> ⇔ <b>S + last + V2 + TG + ago</b><br><span class="text-xs text-slate-500">VD: I haven't met Lan for 2 weeks. → I last met Lan 2 weeks ago.</span></div>
-          <div class="rd-box"><b>② S + started/began + V-ing + TG + ago</b> ⇔ <b>S + have/has + V3 + for + TG</b><br><span class="text-xs text-slate-500">VD: He started learning French 3 years ago. → He has learned French for 3 years.</span></div>
-          <div class="rd-box hl"><b>⑤ Quy trình 5 bước làm bài:</b> Gạch chân dấu hiệu thời gian → Xác định thì → Xét chủ ngữ số ít/nhiều → Chia đúng V2/V3 → Đọc lại kiểm tra nghĩa.</div>`
-      },
-      {
-        sub: 'TIẾNG ANH 9 · TRANG MẪU 3/3 · THỬ SỨC TƯƠNG TÁC',
-        title: 'Kiểm tra nhanh từ bộ bài tập (Bấm chọn đáp án)',
-        html: `
-          <div class="rd-box"><b>Câu 1 (Ngữ âm -ED):</b> Chọn từ có phần gạch chân <u>ed</u> phát âm khác:<div class="rd-quiz" data-explain="Chính xác! 'wanted' kết thúc bằng âm /t/ nên -ed đọc /ɪd/; các từ còn lại đọc /t/.">
-            <button type="button" class="rd-opt" data-ans="0">A. missed</button>
-            <button type="button" class="rd-opt" data-ans="1">B. wanted</button>
-            <button type="button" class="rd-opt" data-ans="0">C. stopped</button>
-            <button type="button" class="rd-opt" data-ans="0">D. washed</button>
-          </div></div>
-          <div class="rd-box"><b>Câu 2 (Câu điều ước Wish):</b> "She is short." → Viết lại đúng:<div class="rd-quiz" data-explain="Chính xác! Câu ước ở hiện tại dùng S + wish(es) + S + V2/were (mọi ngôi dùng were).">
-            <button type="button" class="rd-opt" data-ans="0">A. She wishes she is taller.</button>
-            <button type="button" class="rd-opt" data-ans="1">B. She wishes she were taller.</button>
-            <button type="button" class="rd-opt" data-ans="0">C. She wish she were taller.</button>
-          </div></div>`
-      }
-    ],
-    math9: [
-      {
-        sub: 'TOÁN 9 (KẾT NỐI TRI THỨC) · TRANG MẪU 1/3 · LỘ TRÌNH 2 TUẦN',
-        title: 'Thiết kế riêng cho học sinh mất gốc (75 trang · Bài 1–17)',
-        html: `
-          <div class="rd-box hl"><b>Cấu trúc 5 phần nhất quán mỗi chương:</b><br>1. Hiểu bản chất bằng lời đơn giản → 2. Công thức cốt lõi (tô nền vàng) → 3. Ví dụ mẫu giải từng bước → 4. Khung "Lỗi sai hay gặp" → 5. Luyện tập 4 mức độ (Siêu dễ → Khá) + Đáp số tự kiểm tra.</div>
-          <div class="rd-box"><b>Phạm vi 5 Chương HK1:</b> Hệ phương trình bậc nhất 2 ẩn · Phương trình & Bất phương trình bậc nhất 1 ẩn · Căn bậc hai & Căn bậc ba · Hệ thức lượng tam giác vuông · Đường tròn & Tiếp tuyến.</div>`
-      },
-      {
-        sub: 'TOÁN 9 · TRANG MẪU 2/3 · MẸO CHỌN CÁCH GIẢI & LỖI HAY GẶP',
-        title: 'Chương I: Hệ phương trình & Bẫy trừ điểm 0,25đ',
-        html: `
-          <div class="rd-box hl"><b>Mẹo chọn cách giải nhanh:</b> Thấy ẩn có hệ số <code>1</code> hoặc <code>−1</code> → dùng <b>phương pháp thế</b>. Thấy hệ số của một ẩn bằng nhau hoặc đối nhau → dùng <b>cộng đại số</b>.</div>
-          <div class="rd-box warn"><b>Lỗi sai hay gặp nhất:</b><br>• Nhân một phương trình với một số nhưng quên nhân vế phải.<br>• Trừ hai phương trình quên đổi dấu: <code>(5x − 2y) − (3x − 4y) = 2x + 2y</code>.<br>• Bài toán thực tế quên đặt điều kiện cho ẩn và quên đối chiếu điều kiện.</div>`
-      },
-      {
-        sub: 'TOÁN 9 · TRANG MẪU 3/3 · LUYỆN TẬP NHANH TƯƠNG TÁC',
-        title: 'Thử ngay 2 câu trắc nghiệm từ Đề kiểm tra thử cuối HK1',
-        html: `
-          <div class="rd-box"><b>Câu 1:</b> Điều kiện xác định của biểu thức <code>√(x − 3)</code> là:<div class="rd-quiz" data-explain="Chính xác! Biểu thức dưới dấu căn bậc hai phải không âm: x − 3 ≥ 0 ⇔ x ≥ 3.">
-            <button type="button" class="rd-opt" data-ans="0">A. x &gt; 3</button>
-            <button type="button" class="rd-opt" data-ans="1">B. x ≥ 3</button>
-            <button type="button" class="rd-opt" data-ans="0">C. x ≤ 3</button>
-          </div></div>
-          <div class="rd-box"><b>Câu 2:</b> Nghiệm của bất phương trình <code>−3x + 6 &gt; 0</code> là:<div class="rd-quiz" data-explain="Chính xác! −3x &gt; −6 ⇔ x &lt; 2 (chia hai vế cho số âm −3 phải đổi chiều bất đẳng thức).">
-            <button type="button" class="rd-opt" data-ans="0">A. x &gt; 2</button>
-            <button type="button" class="rd-opt" data-ans="1">B. x &lt; 2</button>
-            <button type="button" class="rd-opt" data-ans="0">C. x &gt; −2</button>
-          </div></div>`
-      }
-    ]
+  /* ---------- Full Interactive Grade 9 Document Reader (PDF.js + Quiz + Download) ---------- */
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  }
+  const PDF_BOOKS = {
+    en9: { pdf: 'docs/Tieng-Anh-9-On-Tap-KTCK1.pdf', primary: 'docs/Tieng-Anh-9-On-Tap-KTCK1.docx', primaryLabel: '↓ .DOCX', pages: 55 },
+    math9: { pdf: 'docs/Toan-9-De-Cuong-On-Tap-HK1.pdf', primary: '', primaryLabel: '', pages: 75 }
   };
-  const rdModal = $('#reader-modal'), rdContent = $('#rd-content'), rdPager = $('#rd-pager');
-  let rdBook = 'en9', rdPage = 0;
-  function renderReader(animate = true) {
-    if (!rdContent) return;
-    const pages = READER_BOOKS[rdBook] || READER_BOOKS.en9;
-    const p = pages[rdPage];
-    rdContent.innerHTML = `<span class="rd-sub">${p.sub}</span><h4>${p.title}</h4>${p.html}`;
-    rdPager.textContent = `Page ${rdPage + 1} / ${pages.length}`;
-    $('#rd-prev').disabled = rdPage === 0;
-    $('#rd-next').disabled = rdPage === pages.length - 1;
-    $$('.rd-tab').forEach(b => b.classList.toggle('is-active', b.dataset.rdBook === rdBook));
-    $$('.rd-opt', rdContent).forEach(opt => opt.addEventListener('click', () => {
-      const quiz = opt.closest('.rd-quiz');
-      const ok = opt.dataset.ans === '1';
-      $$('.rd-opt', quiz).forEach(o => o.classList.remove('is-wrong', 'is-right'));
-      opt.classList.add(ok ? 'is-right' : 'is-wrong');
-      let fb = $('.rd-fb', quiz.parentElement);
-      if (!fb) { fb = document.createElement('div'); quiz.parentElement.appendChild(fb); }
-      fb.className = 'rd-fb ' + (ok ? 'ok' : 'err');
-      fb.textContent = ok ? ('✓ ' + (quiz.dataset.explain || 'Chính xác!')) : '✕ Chưa đúng — thử chọn lại đáp án khác nhé!';
-    }));
-    if (animate && window.gsap && !RM) {
-      gsap.fromTo(rdContent, { x: 18, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: 'power3.out' });
+  const QUIZ_HTML = `
+    <span class="rd-sub">MINI-QUIZ TƯƠNG TÁC · TIẾNG ANH 9 &amp; TOÁN 9</span>
+    <h4>Kiểm tra nhanh 4 câu trọng tâm (Bấm chọn đáp án)</h4>
+    <div class="rd-box"><b>Câu 1 (Tiếng Anh 9 — Ngữ âm -ED):</b> Chọn từ có phần gạch chân <u>ed</u> phát âm khác:<div class="rd-quiz" data-explain="Chính xác! 'wanted' kết thúc bằng âm /t/ nên -ed đọc /ɪd/; các từ còn lại đọc /t/.">
+      <button type="button" class="rd-opt" data-ans="0">A. missed</button>
+      <button type="button" class="rd-opt" data-ans="1">B. wanted</button>
+      <button type="button" class="rd-opt" data-ans="0">C. stopped</button>
+      <button type="button" class="rd-opt" data-ans="0">D. washed</button>
+    </div></div>
+    <div class="rd-box"><b>Câu 2 (Tiếng Anh 9 — Câu điều ước Wish):</b> "She is short." → Viết lại đúng:<div class="rd-quiz" data-explain="Chính xác! Câu ước ở hiện tại dùng S + wish(es) + S + V2/were (mọi ngôi dùng were).">
+      <button type="button" class="rd-opt" data-ans="0">A. She wishes she is taller.</button>
+      <button type="button" class="rd-opt" data-ans="1">B. She wishes she were taller.</button>
+      <button type="button" class="rd-opt" data-ans="0">C. She wish she were taller.</button>
+    </div></div>
+    <div class="rd-box"><b>Câu 3 (Toán 9 — Căn bậc hai):</b> Điều kiện xác định của biểu thức <code>√(x − 3)</code> là:<div class="rd-quiz" data-explain="Chính xác! Biểu thức dưới dấu căn bậc hai phải không âm: x − 3 ≥ 0 ⇔ x ≥ 3.">
+      <button type="button" class="rd-opt" data-ans="0">A. x &gt; 3</button>
+      <button type="button" class="rd-opt" data-ans="1">B. x ≥ 3</button>
+      <button type="button" class="rd-opt" data-ans="0">C. x ≤ 3</button>
+    </div></div>
+    <div class="rd-box"><b>Câu 4 (Toán 9 — Bất phương trình):</b> Nghiệm của bất phương trình <code>−3x + 6 &gt; 0</code> là:<div class="rd-quiz" data-explain="Chính xác! −3x &gt; −6 ⇔ x &lt; 2 (chia hai vế cho số âm −3 phải đổi chiều bất đẳng thức).">
+      <button type="button" class="rd-opt" data-ans="0">A. x &gt; 2</button>
+      <button type="button" class="rd-opt" data-ans="1">B. x &lt; 2</button>
+      <button type="button" class="rd-opt" data-ans="0">C. x &gt; −2</button>
+    </div></div>`;
+
+  const rdModal = $('#reader-modal'), rdPdfWrap = $('#rd-pdf-wrap'), rdCanvas = $('#rd-canvas');
+  const rdLoading = $('#rd-loading'), rdContent = $('#rd-content'), rdPageIn = $('#rd-page-in');
+  const rdTotal = $('#rd-total'), rdZval = $('#rd-zval'), rdDlPrimary = $('#rd-dl-primary'), rdDlPdf = $('#rd-dl-pdf');
+  const pdfCache = {};
+  let rdBook = 'en9', rdPage = 1, rdScale = 1.0, rdNumPages = 55, rdRenderTask = null, rdSeq = 0;
+
+  async function renderPdfPage(animate = true) {
+    const seq = ++rdSeq;
+    const cfg = PDF_BOOKS[rdBook];
+    if (!cfg || !window.pdfjsLib) return;
+    rdPdfWrap.hidden = false;
+    rdContent.hidden = true;
+    $('#rd-jump-wrap').hidden = false;
+    $('#rd-zoom-wrap').hidden = false;
+    $('#rd-prev').hidden = false;
+    $('#rd-next').hidden = false;
+
+    rdLoading.hidden = false;
+    rdLoading.textContent = 'Loading page...';
+    try {
+      if (!pdfCache[rdBook]) {
+        pdfCache[rdBook] = await pdfjsLib.getDocument(cfg.pdf).promise;
+      }
+      if (seq !== rdSeq) return;
+      const pdf = pdfCache[rdBook];
+      rdNumPages = pdf.numPages;
+      rdPage = Math.max(1, Math.min(rdPage, rdNumPages));
+      rdPageIn.max = rdNumPages;
+      rdPageIn.value = rdPage;
+      rdTotal.textContent = `/ ${rdNumPages}`;
+      rdZval.textContent = `${Math.round(rdScale * 100)}%`;
+      $('#rd-prev').disabled = rdPage <= 1;
+      $('#rd-next').disabled = rdPage >= rdNumPages;
+
+      const page = await pdf.getPage(rdPage);
+      if (seq !== rdSeq) return;
+      const stageW = Math.max(300, Math.min(820, ($('#rd-stage').clientWidth || 760) - 40));
+      const baseVp = page.getViewport({ scale: 1 });
+      const fitScale = (stageW / baseVp.width) * rdScale;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vp = page.getViewport({ scale: fitScale * dpr });
+
+      if (rdRenderTask) { try { rdRenderTask.cancel(); } catch (_) {} }
+      rdCanvas.width = vp.width;
+      rdCanvas.height = vp.height;
+      rdCanvas.style.width = Math.round(vp.width / dpr) + 'px';
+      const ctx = rdCanvas.getContext('2d');
+      rdRenderTask = page.render({ canvasContext: ctx, viewport: vp });
+      await rdRenderTask.promise;
+      if (seq !== rdSeq) return;
+      rdLoading.hidden = true;
+      $('#rd-stage').scrollTop = 0;
+      if (animate && window.gsap && !RM) {
+        gsap.fromTo(rdCanvas, { opacity: .35, y: 10 }, { opacity: 1, y: 0, duration: .26, ease: 'power2.out' });
+      }
+    } catch (err) {
+      if (err && err.name === 'RenderingCancelledException') return;
+      rdLoading.textContent = 'Unable to preview PDF — use Download button above.';
     }
   }
+
+  function renderReader(animate = true) {
+    $$('.rd-tab').forEach(b => b.classList.toggle('is-active', b.dataset.rdBook === rdBook));
+    if (rdBook === 'quiz') {
+      rdPdfWrap.hidden = true;
+      rdContent.hidden = false;
+      $('#rd-jump-wrap').hidden = true;
+      $('#rd-zoom-wrap').hidden = true;
+      $('#rd-prev').hidden = true;
+      $('#rd-next').hidden = true;
+      rdDlPrimary.hidden = true;
+      rdDlPdf.hidden = true;
+      rdContent.innerHTML = QUIZ_HTML;
+      $$('.rd-opt', rdContent).forEach(opt => opt.addEventListener('click', () => {
+        const quiz = opt.closest('.rd-quiz');
+        const ok = opt.dataset.ans === '1';
+        $$('.rd-opt', quiz).forEach(o => o.classList.remove('is-wrong', 'is-right'));
+        opt.classList.add(ok ? 'is-right' : 'is-wrong');
+        let fb = $('.rd-fb', quiz.parentElement);
+        if (!fb) { fb = document.createElement('div'); quiz.parentElement.appendChild(fb); }
+        fb.className = 'rd-fb ' + (ok ? 'ok' : 'err');
+        fb.textContent = ok ? ('✓ ' + (quiz.dataset.explain || 'Chính xác!')) : '✕ Chưa đúng — thử chọn lại đáp án khác nhé!';
+      }));
+      if (animate && window.gsap && !RM) gsap.fromTo(rdContent, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: 'power3.out' });
+      return;
+    }
+    const cfg = PDF_BOOKS[rdBook] || PDF_BOOKS.en9;
+    rdDlPdf.hidden = false;
+    rdDlPdf.href = cfg.pdf;
+    if (cfg.primary) {
+      rdDlPrimary.hidden = false;
+      rdDlPrimary.href = cfg.primary;
+      rdDlPrimary.textContent = cfg.primaryLabel;
+    } else {
+      rdDlPrimary.hidden = true;
+    }
+    renderPdfPage(animate);
+  }
+
   function openReader(book = 'en9') {
     if (!rdModal) return;
-    rdBook = book; rdPage = 0;
+    rdBook = book; rdPage = 1; rdScale = 1.0;
     rdModal.hidden = false; rdModal.setAttribute('aria-hidden', 'false');
     syncScrollLock();
     renderReader(false);
@@ -491,12 +532,88 @@
   }
   function closeReader() { if (!rdModal || rdModal.hidden) return; rdModal.hidden = true; rdModal.setAttribute('aria-hidden', 'true'); syncScrollLock(); }
   $$('[data-open-reader]').forEach(b => b.addEventListener('click', () => openReader(b.dataset.openReader)));
-  $$('.rd-tab').forEach(b => b.addEventListener('click', () => { rdBook = b.dataset.rdBook; rdPage = 0; renderReader(true); }));
-  $('#rd-prev') && $('#rd-prev').addEventListener('click', () => { if (rdPage > 0) { rdPage--; renderReader(true); } });
-  $('#rd-next') && $('#rd-next').addEventListener('click', () => { const max = READER_BOOKS[rdBook].length - 1; if (rdPage < max) { rdPage++; renderReader(true); } });
+  $$('.rd-tab').forEach(b => b.addEventListener('click', () => { rdBook = b.dataset.rdBook; rdPage = 1; rdScale = 1.0; renderReader(true); }));
+  $('#rd-prev') && $('#rd-prev').addEventListener('click', () => { if (rdPage > 1) { rdPage--; renderPdfPage(true); } });
+  $('#rd-next') && $('#rd-next').addEventListener('click', () => { if (rdPage < rdNumPages) { rdPage++; renderPdfPage(true); } });
+  rdPageIn && rdPageIn.addEventListener('change', () => {
+    const v = parseInt(rdPageIn.value, 10);
+    if (!isNaN(v)) { rdPage = Math.max(1, Math.min(v, rdNumPages)); renderPdfPage(true); }
+  });
+  $('#rd-zout') && $('#rd-zout').addEventListener('click', () => { rdScale = Math.max(0.6, +(rdScale - 0.15).toFixed(2)); renderPdfPage(false); });
+  $('#rd-zin') && $('#rd-zin').addEventListener('click', () => { rdScale = Math.min(2.0, +(rdScale + 0.15).toFixed(2)); renderPdfPage(false); });
   $('#rd-close') && $('#rd-close').addEventListener('click', closeReader);
   rdModal && rdModal.addEventListener('click', e => { if (e.target === rdModal) closeReader(); });
-  rdModal && rdModal.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* ---------- Interactive PowerPoint Slide Deck Player ---------- */
+  const DECKS = {
+    day25: { title: 'Day 25 · Error Analysis & Corrective Feedback', dir: 'assets/decks/day25', count: 16, pptx: 'docs/ppt/Day-25-Error-Analysis.pptx' },
+    day26: { title: 'Day 26 · CCQs & ICQs — ELT Classroom Series', dir: 'assets/decks/day26', count: 12, pptx: 'docs/ppt/Day-26-ELT-Visual-Deck.pptx' },
+    day27: { title: 'Day 27 · Communicative Competence & Discourse', dir: 'assets/decks/day27', count: 13, pptx: 'docs/ppt/Day-27-Classroom-Craft.pptx' },
+    eng9ppt: { title: 'Grade 9 English · HK1 Full Review Slide Deck', dir: 'assets/decks/eng9ppt', count: 122, pptx: 'docs/ppt/De-Cuong-HK1-Tieng-Anh.pptx' }
+  };
+  const dkModal = $('#deck-modal'), dkTitle = $('#dk-title'), dkCounter = $('#dk-counter');
+  const dkImg = $('#dk-img'), dkThumbs = $('#dk-thumbs'), dkDl = $('#dk-dl'), dkPlay = $('#dk-play');
+  let dkKey = 'day25', dkIdx = 1, dkTimer = null;
+  const slideUrl = (deck, n) => `${deck.dir}/s${String(n).padStart(2, '0')}.jpg`;
+
+  function stopAutoPlay() {
+    if (dkTimer) { clearInterval(dkTimer); dkTimer = null; }
+    if (dkPlay) dkPlay.textContent = '▶ Auto';
+  }
+  function showSlide(n, animate = true) {
+    const deck = DECKS[dkKey];
+    if (!deck) return;
+    dkIdx = ((n - 1 + deck.count) % deck.count) + 1;
+    dkCounter.textContent = `Slide ${dkIdx} / ${deck.count}`;
+    dkImg.src = slideUrl(deck, dkIdx);
+    dkImg.alt = `${deck.title} — Slide ${dkIdx}`;
+    // Preload next slide
+    const nextImg = new Image();
+    nextImg.src = slideUrl(deck, (dkIdx % deck.count) + 1);
+    $$('.dk-thumb', dkThumbs).forEach((t, i) => {
+      const on = i + 1 === dkIdx;
+      t.classList.toggle('is-active', on);
+      if (on) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+    });
+    if (animate && window.gsap && !RM) {
+      gsap.fromTo(dkImg, { opacity: .35, scale: .985 }, { opacity: 1, scale: 1, duration: .25, ease: 'power2.out' });
+    }
+  }
+  function openDeck(key) {
+    const deck = DECKS[key];
+    if (!deck || !dkModal) return;
+    stopAutoPlay();
+    dkKey = key;
+    dkTitle.textContent = deck.title;
+    dkDl.href = deck.pptx;
+    dkThumbs.innerHTML = Array.from({ length: deck.count }, (_, i) => {
+      const n = i + 1;
+      return `<button type="button" class="dk-thumb" data-sn="${n}" aria-label="Slide ${n}"><img src="${slideUrl(deck, n)}" loading="lazy" alt=""><span>${n}</span></button>`;
+    }).join('');
+    $$('.dk-thumb', dkThumbs).forEach(b => b.addEventListener('click', () => { stopAutoPlay(); showSlide(+b.dataset.sn, true); }));
+    dkModal.hidden = false; dkModal.setAttribute('aria-hidden', 'false');
+    syncScrollLock();
+    showSlide(1, false);
+    if (window.gsap && !RM) gsap.fromTo('.dk-modal', { scale: .94, y: 18, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .34, ease: 'power3.out' });
+  }
+  function closeDeck() {
+    if (!dkModal || dkModal.hidden) return;
+    stopAutoPlay();
+    dkModal.hidden = true; dkModal.setAttribute('aria-hidden', 'true');
+    syncScrollLock();
+  }
+  $$('[data-open-deck]').forEach(el => el.addEventListener('click', () => openDeck(el.dataset.openDeck)));
+  $('#dk-prev') && $('#dk-prev').addEventListener('click', () => { stopAutoPlay(); showSlide(dkIdx - 1, true); });
+  $('#dk-next') && $('#dk-next').addEventListener('click', () => { stopAutoPlay(); showSlide(dkIdx + 1, true); });
+  $('#dk-play') && $('#dk-play').addEventListener('click', () => {
+    if (dkTimer) { stopAutoPlay(); }
+    else {
+      dkPlay.textContent = '⏸ Pause';
+      dkTimer = setInterval(() => showSlide(dkIdx + 1, true), 3000);
+    }
+  });
+  $('#dk-close') && $('#dk-close').addEventListener('click', closeDeck);
+  dkModal && dkModal.addEventListener('click', e => { if (e.target === dkModal) closeDeck(); });
 
   /* ---------- Linear-style Command Palette (Ctrl+K / ⌘K) ---------- */
   const cmdBg = $('#cmd-backdrop'), cmdInput = $('#cmd-input'), cmdList = $('#cmd-list');
@@ -505,8 +622,10 @@
     { label: 'Jump → Projects, Slides & Community', hint: 'Section', run: () => jumpTo('#projects') },
     { label: 'Jump → Experience & Role Lens', hint: 'Section', run: () => jumpTo('#experience') },
     { label: 'Jump → Education & Certificates', hint: 'Section', run: () => jumpTo('#education') },
-    { label: 'Open → Grade 9 English Interactive Sample', hint: 'View-Only', run: () => openReader('en9') },
-    { label: 'Open → Grade 9 Math Interactive Sample', hint: 'View-Only', run: () => openReader('math9') },
+    { label: 'Open → Grade 9 English Full Reader (55p)', hint: 'PDF + DOCX', run: () => openReader('en9') },
+    { label: 'Open → Grade 9 Math Full Reader (75p)', hint: 'PDF', run: () => openReader('math9') },
+    { label: 'Play → Day 25 PowerPoint Deck (16 Slides)', hint: 'PPTX', run: () => openDeck('day25') },
+    { label: 'Play → Grade 9 English PowerPoint (122 Slides)', hint: 'PPTX', run: () => openDeck('eng9ppt') },
     { label: 'Switch Language → English / Tiếng Việt', hint: 'EN / VI', run: () => setLang(lang === 'en' ? 'vi' : 'en') },
     { label: 'Copy Email → tranhieuhtv.hieu@gmail.com', hint: 'Clipboard', run: () => $('[data-copy]') && $('[data-copy]').click() },
     { label: 'Download → CV 1 (Education & Teaching)', hint: 'PDF', run: () => triggerDl('cv/CV1-Tran-Minh-Hieu-Education-Teaching.pdf') },
@@ -552,7 +671,15 @@
   });
   window.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdBg && cmdBg.hidden ? openCmd() : closeCmd(); }
-    if (e.key === 'Escape') { closeCmd(); closeLightbox(); closeReader(); }
+    if (e.key === 'Escape') { closeCmd(); closeLightbox(); closeReader(); closeDeck(); }
+    if (dkModal && !dkModal.hidden) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopAutoPlay(); showSlide(dkIdx + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stopAutoPlay(); showSlide(dkIdx - 1, true); }
+      else if (e.key === ' ') { e.preventDefault(); dkPlay && dkPlay.click(); }
+    } else if (rdModal && !rdModal.hidden && rdBook !== 'quiz' && document.activeElement !== rdPageIn) {
+      if (e.key === 'ArrowRight' && rdPage < rdNumPages) { e.preventDefault(); rdPage++; renderPdfPage(true); }
+      else if (e.key === 'ArrowLeft' && rdPage > 1) { e.preventDefault(); rdPage--; renderPdfPage(true); }
+    }
   });
 
   /* ---------- Spotlight ---------- */
