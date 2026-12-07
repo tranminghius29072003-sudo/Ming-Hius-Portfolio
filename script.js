@@ -16,6 +16,7 @@
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const root = document.documentElement;
   const preloader = $('#preloader');
+  let lenis = null, scrollVel = 0;
 
   /* ---------- i18n (Vietnamese dictionary; English is read from the DOM) ---------- */
   const VI = {
@@ -23,7 +24,7 @@
     btn_cv: 'Tải CV', btn_copy: 'Sao chép Email', btn_zalo: 'Liên hệ Zalo', copied: 'Đã chép ✓',
     scroll: 'Cuộn xuống',
     status_avail: 'Sẵn sàng cho vị trí ban ngày & làm từ xa',
-    wf_kicker: '02.5 — Quy trình tương tác', wf_title: 'Cách tôi giữ mọi đầu việc chạy mượt.',
+    wf_kicker: '03 — Quy trình tương tác', wf_title: 'Cách tôi giữ mọi đầu việc chạy mượt.',
     wf_sub: 'Bấm chuyển qua 4 quy trình làm việc thực tế hằng ngày — và tải đúng bản CV ATS 1 trang phù hợp với vị trí bạn đang tuyển.',
     wf_t1: '01 · Theo dõi học viên', wf_t2: '02 · Tuyển dụng từ xa', wf_t3: '03 · Mẫu & Hành chính', wf_t4: '04 · Hệ thống đơn Slide',
     imp_kicker: 'Kết quả đã kiểm chứng', imp_title: 'Vận hành đều đặn, có số liệu rõ ràng.',
@@ -34,7 +35,7 @@
     cv2_t: 'Tuyển dụng & HCNS', cv2_s: 'Headhunting, Sàng lọc CV, Hỗ trợ văn phòng',
     cv2b_t: 'Vận hành & Trợ lý', cv2b_s: 'Remote Ops, Sắp lịch, Điều phối đa bên',
     cvvn_t: 'Hành chính & Tổng vụ', cvvn_s: 'Bản Tiếng Việt cho doanh nghiệp Việt Nam',
-    pr_kicker: '03 — Dự án & Sản phẩm', pr_title: 'Ứng dụng thực tế, thiết kế slide & hệ thống học tập.',
+    pr_kicker: '04 — Dự án & Sản phẩm', pr_title: 'Ứng dụng thực tế, thiết kế slide & hệ thống học tập.',
     pr_sub: 'Các web app đang chạy thật, bản đọc mẫu tương tác học liệu lớp 9, bộ thiết kế PowerPoint và cộng đồng tôi xây dựng.',
     p1_t: 'Hệ thống Lớp Kèm Online 1-1 & Ôn thi Lớp 10', p1_d: 'Web app giảng dạy đồng bộ 100% Google Sheets & Calendar — tích hợp đồng hồ Pomodoro, lịch Google Meet, luyện Tiếng Anh theo Unit và đẩy điểm tự động.',
     p2_t: 'Vũ Trụ Trả Lời — Web App Tương Tác & Tĩnh Tâm', p2_d: 'Ứng dụng web tương tác triển khai trên Cloudflare Workers & GitHub với bàn xòe quạt 22 lá 3D, âm cảnh thư giãn và nhật ký soi chiếu cá nhân.',
@@ -61,7 +62,7 @@
     s1_t: 'Năm giảng dạy tiếng Anh', s1_s: 'Trực tuyến & trực tiếp',
     s2_t: 'Học viên đã giảng dạy', s2_s: '95%+ chuyên cần · 4.8/5.0 đánh giá',
     s3_t: 'Chứng chỉ Edupia × ULIS', s4_t: 'Tổ chức đã cộng tác',
-    exp_kicker: '03 — Kinh nghiệm', exp_title: 'Kinh nghiệm làm việc, lọc theo đúng nhu cầu của bạn.',
+    exp_kicker: '05 — Kinh nghiệm', exp_title: 'Kinh nghiệm làm việc, lọc theo đúng nhu cầu của bạn.',
     lens_hint: 'Chọn góc nhìn nhà tuyển dụng — vai trò và từ khóa ATS liên quan sẽ sáng lên.',
     lens_all: 'Toàn bộ kinh nghiệm', lens_edu: 'Giáo dục & Hỗ trợ học viên', lens_admin: 'Hành chính & Vận hành',
     remote: 'Từ xa',
@@ -81,7 +82,7 @@
     e3_b: 'Đảm nhận các công việc giao tiếp, phối hợp và theo dõi tiến độ nhiệm vụ liên quan đến phát triển mẫu.',
     e5_role: 'Giáo viên tình nguyện',
     e5_a: 'Giảng dạy tiếng Anh, Toán và Tiếng Việt cho học sinh lớp 6–9 vùng khó khăn, linh hoạt điều chỉnh giáo án theo điều kiện thực tế.',
-    edu_kicker: '04 — Học vấn', edu_title: 'Học vấn & phát triển liên tục.',
+    edu_kicker: '06 — Học vấn', edu_title: 'Học vấn & phát triển liên tục.',
     d1_t: 'Ứng viên Thạc sĩ — Lý luận và Phương pháp dạy học Tiếng Anh', d1_date: 'Ứng viên',
     d1_p: 'Tình trạng xét tuyển: đang chờ kết quả hồ sơ / đề cương nghiên cứu; chưa nhập học.',
     d2_t: 'Cử nhân Ngôn ngữ Anh', d2_date: '10/2021 — 07/2025',
@@ -91,7 +92,7 @@
     c2_p: 'Thành thạo ngôn ngữ, dạy học phân hóa, lập kế hoạch bài giảng, học tập tương tác và truyền đạt cuốn hút.',
     l1: 'Tiếng Việt', l1v: 'Bản ngữ', l2: 'Tiếng Anh', l2v: 'Thành thạo trong công việc',
     l3: 'Tiếng Trung', l3v: 'Đang học · giao tiếp cơ bản',
-    ct_kicker: '05 — Liên hệ', ct_title: 'Cùng làm việc nhé.',
+    ct_kicker: '07 — Liên hệ', ct_title: 'Cùng làm việc nhé.',
     ct_p: 'Sẵn sàng cho các vị trí hành chính, hỗ trợ văn phòng, hỗ trợ giáo dục, trợ lý hoặc các công việc sử dụng tiếng Anh.'
   };
 
@@ -360,15 +361,30 @@
   }));
   renderWorkflow('edu', false);
 
+  /* ---------- Modal Scroll Lock Helper ---------- */
+  function syncScrollLock() {
+    const anyOpen = ($('#lightbox') && !$('#lightbox').hidden) ||
+                    ($('#reader-modal') && !$('#reader-modal').hidden) ||
+                    ($('#cmd-backdrop') && !$('#cmd-backdrop').hidden);
+    if (anyOpen) {
+      document.body.style.overflow = 'hidden';
+      lenis && lenis.stop();
+    } else {
+      document.body.style.overflow = '';
+      lenis && lenis.start();
+    }
+  }
+
   /* ---------- Lightbox Viewer ---------- */
   const lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
   function openLightbox(src, cap) {
     if (!lb) return;
     lbImg.src = src; lbImg.alt = cap || ''; lbCap.textContent = cap || '';
     lb.hidden = false; lb.setAttribute('aria-hidden', 'false');
+    syncScrollLock();
     if (window.gsap && !RM) gsap.fromTo('.lb-box', { scale: .92, opacity: 0 }, { scale: 1, opacity: 1, duration: .32, ease: 'power3.out' });
   }
-  function closeLightbox() { if (!lb || lb.hidden) return; lb.hidden = true; lb.setAttribute('aria-hidden', 'true'); }
+  function closeLightbox() { if (!lb || lb.hidden) return; lb.hidden = true; lb.setAttribute('aria-hidden', 'true'); syncScrollLock(); }
   $$('[data-lightbox]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.lightbox, el.dataset.caption)));
   lb && lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) closeLightbox(); });
 
@@ -395,13 +411,13 @@
         sub: 'TIẾNG ANH 9 · TRANG MẪU 3/3 · THỬ SỨC TƯƠNG TÁC',
         title: 'Kiểm tra nhanh từ bộ bài tập (Bấm chọn đáp án)',
         html: `
-          <div class="rd-box"><b>Câu 1 (Ngữ âm -ED):</b> Chọn từ có phần gạch chân <u>ed</u> phát âm khác:<div class="rd-quiz">
-            <button type="button" class="rd-opt" data-ans="0">A. missed (/t/)</button>
-            <button type="button" class="rd-opt" data-ans="1">B. wanted (/ɪd/) — Đáp án đúng!</button>
-            <button type="button" class="rd-opt" data-ans="0">C. stopped (/t/)</button>
-            <button type="button" class="rd-opt" data-ans="0">D. washed (/t/)</button>
+          <div class="rd-box"><b>Câu 1 (Ngữ âm -ED):</b> Chọn từ có phần gạch chân <u>ed</u> phát âm khác:<div class="rd-quiz" data-explain="Chính xác! 'wanted' kết thúc bằng âm /t/ nên -ed đọc /ɪd/; các từ còn lại đọc /t/.">
+            <button type="button" class="rd-opt" data-ans="0">A. missed</button>
+            <button type="button" class="rd-opt" data-ans="1">B. wanted</button>
+            <button type="button" class="rd-opt" data-ans="0">C. stopped</button>
+            <button type="button" class="rd-opt" data-ans="0">D. washed</button>
           </div></div>
-          <div class="rd-box"><b>Câu 2 (Câu điều ước Wish):</b> "She is short." → Viết lại đúng:<div class="rd-quiz">
+          <div class="rd-box"><b>Câu 2 (Câu điều ước Wish):</b> "She is short." → Viết lại đúng:<div class="rd-quiz" data-explain="Chính xác! Câu ước ở hiện tại dùng S + wish(es) + S + V2/were (mọi ngôi dùng were).">
             <button type="button" class="rd-opt" data-ans="0">A. She wishes she is taller.</button>
             <button type="button" class="rd-opt" data-ans="1">B. She wishes she were taller.</button>
             <button type="button" class="rd-opt" data-ans="0">C. She wish she were taller.</button>
@@ -427,14 +443,14 @@
         sub: 'TOÁN 9 · TRANG MẪU 3/3 · LUYỆN TẬP NHANH TƯƠNG TÁC',
         title: 'Thử ngay 2 câu trắc nghiệm từ Đề kiểm tra thử cuối HK1',
         html: `
-          <div class="rd-box"><b>Câu 1:</b> Điều kiện xác định của biểu thức <code>√(x − 3)</code> là:<div class="rd-quiz">
+          <div class="rd-box"><b>Câu 1:</b> Điều kiện xác định của biểu thức <code>√(x − 3)</code> là:<div class="rd-quiz" data-explain="Chính xác! Biểu thức dưới dấu căn bậc hai phải không âm: x − 3 ≥ 0 ⇔ x ≥ 3.">
             <button type="button" class="rd-opt" data-ans="0">A. x &gt; 3</button>
-            <button type="button" class="rd-opt" data-ans="1">B. x ≥ 3 (Biểu thức dưới căn không âm)</button>
+            <button type="button" class="rd-opt" data-ans="1">B. x ≥ 3</button>
             <button type="button" class="rd-opt" data-ans="0">C. x ≤ 3</button>
           </div></div>
-          <div class="rd-box"><b>Câu 2:</b> Nghiệm của bất phương trình <code>−3x + 6 &gt; 0</code> là:<div class="rd-quiz">
+          <div class="rd-box"><b>Câu 2:</b> Nghiệm của bất phương trình <code>−3x + 6 &gt; 0</code> là:<div class="rd-quiz" data-explain="Chính xác! −3x &gt; −6 ⇔ x &lt; 2 (chia hai vế cho số âm −3 phải đổi chiều bất đẳng thức).">
             <button type="button" class="rd-opt" data-ans="0">A. x &gt; 2</button>
-            <button type="button" class="rd-opt" data-ans="1">B. x &lt; 2 (Chia cho số âm −3 phải đổi chiều!)</button>
+            <button type="button" class="rd-opt" data-ans="1">B. x &lt; 2</button>
             <button type="button" class="rd-opt" data-ans="0">C. x &gt; −2</button>
           </div></div>`
       }
@@ -452,8 +468,14 @@
     $('#rd-next').disabled = rdPage === pages.length - 1;
     $$('.rd-tab').forEach(b => b.classList.toggle('is-active', b.dataset.rdBook === rdBook));
     $$('.rd-opt', rdContent).forEach(opt => opt.addEventListener('click', () => {
+      const quiz = opt.closest('.rd-quiz');
       const ok = opt.dataset.ans === '1';
+      $$('.rd-opt', quiz).forEach(o => o.classList.remove('is-wrong', 'is-right'));
       opt.classList.add(ok ? 'is-right' : 'is-wrong');
+      let fb = $('.rd-fb', quiz.parentElement);
+      if (!fb) { fb = document.createElement('div'); quiz.parentElement.appendChild(fb); }
+      fb.className = 'rd-fb ' + (ok ? 'ok' : 'err');
+      fb.textContent = ok ? ('✓ ' + (quiz.dataset.explain || 'Chính xác!')) : '✕ Chưa đúng — thử chọn lại đáp án khác nhé!';
     }));
     if (animate && window.gsap && !RM) {
       gsap.fromTo(rdContent, { x: 18, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: 'power3.out' });
@@ -463,10 +485,11 @@
     if (!rdModal) return;
     rdBook = book; rdPage = 0;
     rdModal.hidden = false; rdModal.setAttribute('aria-hidden', 'false');
+    syncScrollLock();
     renderReader(false);
     if (window.gsap && !RM) gsap.fromTo('.rd-modal', { scale: .94, y: 18, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .36, ease: 'power3.out' });
   }
-  function closeReader() { if (!rdModal || rdModal.hidden) return; rdModal.hidden = true; rdModal.setAttribute('aria-hidden', 'true'); }
+  function closeReader() { if (!rdModal || rdModal.hidden) return; rdModal.hidden = true; rdModal.setAttribute('aria-hidden', 'true'); syncScrollLock(); }
   $$('[data-open-reader]').forEach(b => b.addEventListener('click', () => openReader(b.dataset.openReader)));
   $$('.rd-tab').forEach(b => b.addEventListener('click', () => { rdBook = b.dataset.rdBook; rdPage = 0; renderReader(true); }));
   $('#rd-prev') && $('#rd-prev').addEventListener('click', () => { if (rdPage > 0) { rdPage--; renderReader(true); } });
@@ -494,7 +517,8 @@
   function jumpTo(sel) {
     const el = $(sel);
     if (!el) return;
-    window.scrollTo({ top: el.offsetTop - 70, behavior: RM ? 'auto' : 'smooth' });
+    if (lenis) lenis.scrollTo(el, { offset: -70 });
+    else window.scrollTo({ top: el.offsetTop - 70, behavior: RM ? 'auto' : 'smooth' });
   }
   function triggerDl(href) { const a = document.createElement('a'); a.href = href; a.download = ''; a.click(); }
   function renderCmd(q = '') {
@@ -511,14 +535,21 @@
   function openCmd() {
     if (!cmdBg) return;
     cmdBg.hidden = false; cmdBg.setAttribute('aria-hidden', 'false');
+    syncScrollLock();
     cmdInput.value = ''; renderCmd('');
     setTimeout(() => cmdInput.focus(), 20);
     if (window.gsap && !RM) gsap.fromTo('.cmd-modal', { y: -16, scale: .96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .25, ease: 'power3.out' });
   }
-  function closeCmd() { if (!cmdBg || cmdBg.hidden) return; cmdBg.hidden = true; cmdBg.setAttribute('aria-hidden', 'true'); }
+  function closeCmd() { if (!cmdBg || cmdBg.hidden) return; cmdBg.hidden = true; cmdBg.setAttribute('aria-hidden', 'true'); syncScrollLock(); }
   $('#cmd-trigger') && $('#cmd-trigger').addEventListener('click', openCmd);
   cmdBg && cmdBg.addEventListener('click', e => { if (e.target === cmdBg) closeCmd(); });
   cmdInput && cmdInput.addEventListener('input', e => renderCmd(e.target.value));
+  cmdInput && cmdInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const first = $('.cmd-item', cmdList);
+      if (first) { e.preventDefault(); first.click(); }
+    }
+  });
   window.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdBg && cmdBg.hidden ? openCmd() : closeCmd(); }
     if (e.key === 'Escape') { closeCmd(); closeLightbox(); closeReader(); }
@@ -552,7 +583,6 @@
   });
 
   // Lenis smooth scroll + scroll velocity tracker
-  let lenis = null, scrollVel = 0;
   if (window.Lenis) {
     lenis = new Lenis({ duration: 1.15, easing: x => Math.min(1, 1.001 - Math.pow(2, -10 * x)), smoothWheel: true });
     lenis.on('scroll', e => {
