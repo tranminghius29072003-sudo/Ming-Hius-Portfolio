@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#831843"/>
+    </linearGradient>
+    <linearGradient id="card4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <circle cx="1050" cy="110" r="180" fill="#f59e0b" opacity="0.12"/>
+  <circle cx="160" cy="620" r="220" fill="#38bdf8" opacity="0.1"/>
+
+  <!-- Glass Top Navbar -->
+  <rect x="44" y="34" width="1112" height="68" rx="20" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <rect x="64" y="48" width="40" height="40" rx="12" fill="url(#accent)"/>
+  <text x="84" y="76" text-anchor="middle" fill="#fff" font-size="22" font-weight="900" font-family="serif">汉</text>
+  <text x="118" y="66" fill="#fff" font-size="16" font-weight="800" font-family="Inter, sans-serif">MING HIUS 2D/3D SMART LMS v8.0</text>
+  <text x="118" y="83" fill="#94a3b8" font-size="11" font-weight="600" font-family="Inter, sans-serif">1,095-Day HSK 1→5 &amp; English • NotebookLM JSON Auto-Engine</text>
+
+  <rect x="760" y="52" width="96" height="32" rx="12" fill="rgba(56,189,248,0.18)" stroke="rgba(56,189,248,0.4)"/>
+  <text x="808" y="72" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800" font-family="Inter, sans-serif">🇨🇳 / 🇬🇧 Dual</text>
+  <rect x="868" y="52" width="110" height="32" rx="12" fill="rgba(245,158,11,0.2)" stroke="rgba(245,158,11,0.45)"/>
+  <text x="923" y="72" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800" font-family="Inter, sans-serif">🔥 Streak · XP</text>
+  <rect x="990" y="52" width="146" height="32" rx="12" fill="url(#accent)"/>
+  <text x="1063" y="72" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="Inter, sans-serif">✈️ Focus Flight</text>
+
+  <!-- Hero Banner -->
+  <rect x="44" y="122" width="1112" height="178" rx="28" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+  <rect x="74" y="148" width="330" height="28" rx="14" fill="rgba(16,185,129,0.2)" stroke="rgba(52,211,153,0.4)"/>
+  <text x="92" y="166" fill="#6ee7b7" font-size="12" font-weight="800" font-family="Inter, sans-serif">✨ 100% AUTO-GENERATED FROM NOTEBOOKLM JSON</text>
+  <text x="74" y="214" fill="#fff" font-size="36" font-weight="900" font-family="Inter, sans-serif">HSK 1 → HSK 5 &amp; English Living Studio</text>
+  <text x="74" y="246" fill="#cbd5e1" font-size="16" font-weight="500" font-family="Inter, sans-serif">Three.js 3D Bamboo Garden · Focus Flight 3D Globe · MediaPipe Gesture Dojo · 2D Battle Arena · Google Earth 3D</text>
+
+  <rect x="74" y="262" width="165" height="24" rx="8" fill="rgba(255,255,255,0.1)"/>
+  <text x="86" y="278" fill="#fde68a" font-size="12" font-weight="700" font-family="Inter, sans-serif">React 19 · TypeScript</text>
+  <rect x="248" y="262" width="145" height="24" rx="8" fill="rgba(255,255,255,0.1)"/>
+  <text x="260" y="278" fill="#7dd3fc" font-size="12" font-weight="700" font-family="Inter, sans-serif">Three.js · WebGL</text>
+  <rect x="402" y="262" width="165" height="24" rx="8" fill="rgba(255,255,255,0.1)"/>
+  <text x="414" y="278" fill="#f9a8d4" font-size="12" font-weight="700" font-family="Inter, sans-serif">MediaPipe · Canvas</text>
+  <rect x="576" y="262" width="195" height="24" rx="8" fill="rgba(255,255,255,0.1)"/>
+  <text x="588" y="278" fill="#6ee7b7" font-size="12" font-weight="700" font-family="Inter, sans-serif">Google Sheets · Zalo Bot</text>
+
+  <!-- 4 Feature World Cards -->
+  <g transform="translate(44, 326)">
+    <rect width="262" height="346" rx="26" fill="url(#card1)" stroke="rgba(52,211,153,0.35)"/>
+    <rect x="20" y="20" width="122" height="24" rx="12" fill="rgba(255,255,255,0.14)"/>
+    <text x="32" y="36" fill="#a7f3d0" font-size="11" font-weight="800" font-family="Inter, sans-serif">3D THREE.JS ISLAND</text>
+    <text x="131" y="150" text-anchor="middle" font-size="82">🐼</text>
+    <text x="22" y="236" fill="#fff" font-size="22" font-weight="900" font-family="Inter, sans-serif">3D Bamboo Garden</text>
+    <text x="22" y="264" fill="#d1fae5" font-size="13" font-family="Inter, sans-serif">Interactive 3D floating island</text>
+    <text x="22" y="284" fill="#d1fae5" font-size="13" font-family="Inter, sans-serif">with Panda, Crane &amp; Koi Fish.</text>
+    <text x="22" y="320" fill="#fbbf24" font-size="14" font-weight="800" font-family="Inter, sans-serif">★★★ 1,095-Day Growth</text>
+  </g>
+
+  <g transform="translate(327, 326)">
+    <rect width="262" height="346" rx="26" fill="url(#card2)" stroke="rgba(56,189,248,0.35)"/>
+    <rect x="20" y="20" width="142" height="24" rx="12" fill="rgba(255,255,255,0.14)"/>
+    <text x="32" y="36" fill="#bae6fd" font-size="11" font-weight="800" font-family="Inter, sans-serif">FOCUS FLIGHT &amp; CAFÉ</text>
+    <text x="131" y="150" text-anchor="middle" font-size="82">✈️</text>
+    <text x="22" y="236" fill="#fff" font-size="22" font-weight="900" font-family="Inter, sans-serif">Focus Study Room</text>
+    <text x="22" y="264" fill="#e0f2fe" font-size="13" font-family="Inter, sans-serif">3D Flight Globe, seat picker,</text>
+    <text x="22" y="284" fill="#e0f2fe" font-size="13" font-family="Inter, sans-serif">YouTube/Web embed &amp; Mixer.</text>
+    <text x="22" y="320" fill="#fbbf24" font-size="14" font-weight="800" font-family="Inter, sans-serif">🛂 World Passport PNG</text>
+  </g>
+
+  <g transform="translate(610, 326)">
+    <rect width="262" height="346" rx="26" fill="url(#card3)" stroke="rgba(232,121,249,0.35)"/>
+    <rect x="20" y="20" width="142" height="24" rx="12" fill="rgba(255,255,255,0.14)"/>
+    <text x="32" y="36" fill="#f5d0fe" font-size="11" font-weight="800" font-family="Inter, sans-serif">WAYGROUND + TONE 2D</text>
+    <text x="131" y="150" text-anchor="middle" font-size="82">⚡</text>
+    <text x="22" y="236" fill="#fff" font-size="22" font-weight="900" font-family="Inter, sans-serif">Blitz &amp; Tone Hero</text>
+    <text x="22" y="264" fill="#fae8ff" font-size="13" font-family="Inter, sans-serif">Power-ups, Redemption Round</text>
+    <text x="22" y="284" fill="#fae8ff" font-size="13" font-family="Inter, sans-serif">&amp; 4-Tone Guitar Hero 2D.</text>
+    <text x="22" y="320" fill="#fbbf24" font-size="14" font-weight="800" font-family="Inter, sans-serif">★★★ Instant Auto-Quiz</text>
+  </g>
+
+  <g transform="translate(893, 326)">
+    <rect width="262" height="346" rx="26" fill="url(#card4)" stroke="rgba(251,146,60,0.35)"/>
+    <rect x="20" y="20" width="148" height="24" rx="12" fill="rgba(255,255,255,0.14)"/>
+    <text x="32" y="36" fill="#fed7aa" font-size="11" font-weight="800" font-family="Inter, sans-serif">WEBCAM + 2D BATTLE</text>
+    <text x="131" y="150" text-anchor="middle" font-size="82">⚔️</text>
+    <text x="22" y="236" fill="#fff" font-size="22" font-weight="900" font-family="Inter, sans-serif">Battle &amp; Gesture 2D</text>
+    <text x="22" y="264" fill="#ffedd5" font-size="13" font-family="Inter, sans-serif">MediaPipe Hanzi slicing,</text>
+    <text x="22" y="284" fill="#ffedd5" font-size="13" font-family="Inter, sans-serif">Boss PvE, 2P Duel &amp; RPG Gear.</text>
+    <text x="22" y="320" fill="#fbbf24" font-size="14" font-weight="800" font-family="Inter, sans-serif">★★★ Hanzi Stroke Quiz</text>
+  </g>
+</svg>
