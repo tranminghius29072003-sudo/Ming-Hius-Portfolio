@@ -378,3 +378,64 @@ button.rd-tab.is-active{background-color:#fff;color:var(--cobalt)}
 .dk-thumb span{position:absolute;left:4px;bottom:3px;font:600 9px 'JetBrains Mono',monospace;color:#fff;background:rgba(15,23,42,.78);padding:1px 4px;border-radius:4px}
 @media(max-width:640px){.dk-stage{padding:.75rem 2.75rem}.dk-nav{width:34px;height:34px;font-size:18px}}
 
+
+
+/* ---------- Print / Export Portfolio to Clean A4 PDF ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #nav,
+  #progress,
+  #cursor-glow,
+  #preloader,
+  .aurora,
+  .scroll-cue,
+  #cmd-backdrop,
+  #lightbox,
+  #reader-modal,
+  #deck-modal {
+    display: none !important;
+  }
+  .reveal,
+  .hero-fade,
+  [data-split] {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+  .hero .min-h-\[100svh\] {
+    min-height: auto !important;
+    padding-top: 12px !important;
+    padding-bottom: 16px !important;
+  }
+  section {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+  .sheet.dark,
+  #contact.sheet.dark {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+  }
+  .glass,
+  .card,
+  article,
+  .tl-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+  }
+  a[href]:after {
+    content: none !important;
+  }
+}

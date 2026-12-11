@@ -105,6 +105,10 @@
     d3_btn_cert: '📜 Xem ảnh Chứng chỉ NVSP',
     d3_btn_trans: '📊 Xem Bảng điểm (34 tín chỉ)',
     c_view_pdf: '📄 Xem Chứng chỉ gốc (PDF)',
+    btn_pdf_short: 'Tải PDF Hồ sơ',
+    btn_portfolio_pdf: 'Tải PDF Portfolio',
+    living_note: 'Hồ sơ sống (Living Portfolio) — được cập nhật thường xuyên các dự án, chứng chỉ xác thực & tiến độ nghiên cứu mới nhất (Cập nhật 12/2026).',
+    footer_updated: 'Hồ sơ được cập nhật thường xuyên (12/2026)',
     cert_title: 'Chứng chỉ & Phát triển chuyên môn',
     ef_badge: 'CHỨNG CHỈ EF SET · 4 KỸ NĂNG',
     ef_title: 'Chứng chỉ Tiếng Anh EF SET — 56/100 (B2 Trung Cao Cấp)',
@@ -416,6 +420,16 @@
   function closeLightbox() { if (!lb || lb.hidden) return; lb.hidden = true; lb.setAttribute('aria-hidden', 'true'); syncScrollLock(); }
   $$('[data-lightbox]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.lightbox, el.dataset.caption)));
   lb && lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) closeLightbox(); });
+
+  /* ---------- Full Portfolio A4 PDF Export ---------- */
+  function exportPortfolioPdf() {
+    $$('.reveal').forEach(el => el.classList.add('is-in'));
+    const prevTitle = document.title;
+    document.title = 'Portfolio-Tran-Minh-Hieu-2026';
+    window.print();
+    setTimeout(() => { document.title = prevTitle; }, 600);
+  }
+  $$('[data-export-portfolio-pdf]').forEach(btn => btn.addEventListener('click', exportPortfolioPdf));
 
   /* ---------- Full Interactive Grade 9 Document Reader (PDF.js + Quiz + Download) ---------- */
   if (window.pdfjsLib) {

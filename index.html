@@ -57,6 +57,7 @@
           <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
         </div>
+        <button type="button" class="btn btn-sm btn-ghost hidden lg:inline-flex" data-export-portfolio-pdf title="Save full Portfolio as A4 PDF"><span data-i18n="btn_pdf_short">Portfolio PDF</span></button>
         <a class="btn btn-sm btn-primary magnetic" href="CV-Tran-Minh-Hieu-Updated-2026.pdf" download><span data-i18n="btn_cv">Download CV</span></a>
       </div>
     </nav>
@@ -93,6 +94,10 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
             <span data-i18n="btn_cv">Download CV</span>
           </a>
+          <button type="button" class="btn btn-ghost magnetic" data-export-portfolio-pdf>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span data-i18n="btn_portfolio_pdf">Download Portfolio PDF</span>
+          </button>
           <button type="button" class="btn btn-ghost magnetic" data-copy="tranhieuhtv.hieu@gmail.com">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
             <span class="copy-label" data-i18n="btn_copy">Copy Email</span>
@@ -102,6 +107,10 @@
             <span data-i18n="btn_zalo">Zalo Contact</span>
           </a>
         </div>
+        <p class="mt-4 text-xs text-slate-500 flex items-center gap-2 hero-fade">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+          <span data-i18n="living_note">Living Portfolio — continuously updated with new projects, verified credentials &amp; research progress (Updated Dec 2026).</span>
+        </p>
       </div>
 
       <div class="lg:col-span-5 relative hero-photo-wrap">
@@ -766,6 +775,7 @@
       <p class="mt-6 text-slate-400 max-w-xl mx-auto reveal" data-i18n="ct_p">Open to administrative, office-support, education-support, assistant, or English-using roles.</p>
       <div class="mt-10 flex flex-wrap justify-center gap-3 reveal">
         <a class="btn btn-primary magnetic" href="CV-Tran-Minh-Hieu-Updated-2026.pdf" download><span data-i18n="btn_cv">Download CV</span></a>
+        <button type="button" class="btn btn-ghost magnetic" data-export-portfolio-pdf><span data-i18n="btn_portfolio_pdf">Download Portfolio PDF</span></button>
         <button type="button" class="btn btn-ghost magnetic" data-copy="tranhieuhtv.hieu@gmail.com"><span class="copy-label" data-i18n="btn_copy">Copy Email</span></button>
         <a class="btn btn-ghost magnetic" href="https://zalo.me/84901632654" target="_blank" rel="noopener"><span data-i18n="btn_zalo">Zalo Contact</span></a>
       </div>
@@ -776,7 +786,7 @@
         <span class="qc-pill mono" data-i18n="qc3">Languages: VI · EN · CN (Basic)</span>
       </div>
     </div>
-    <p class="relative mt-20 text-center mono text-xs text-slate-500">© 2026 Tran Minh Hieu · <span class="opacity-75">Press Ctrl+K / ⌘K for Quick Menu</span></p>
+    <p class="relative mt-20 text-center mono text-xs text-slate-500">© 2026 Tran Minh Hieu · <span data-i18n="footer_updated">Portfolio updated regularly (Dec 2026)</span> · <span class="opacity-75">Press Ctrl+K / ⌘K for Quick Menu</span></p>
   </section>
 </main>
 
